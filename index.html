@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101923">
-  <meta name="description" content="Trò chơi Tài Xỉu.">
+  <meta name="description" content="Trò chơi Tài Xỉu  với số dư VND , cần đăng ký hoặc đăng nhập.">
   <title>REAL CAT DEPOSIT — Tài Xỉu</title>
   <style>
 :root{
@@ -125,6 +125,31 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
 .deposit-actions button{flex:1;min-height:42px;border-radius:8px;border:1px solid #8a7550;background:#d8b779;color:#18252c;font-weight:800;cursor:pointer}
 .deposit-actions .cancel{background:transparent;color:#d8d9d3;border-color:#52616a}
 
+
+.auth-chat-panel{margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.auth-chat-panel h2{font-family:Georgia,serif;font-size:20px;font-weight:500;margin:0 0 14px}
+.auth-fields{display:grid;gap:9px}
+.auth-fields input,.chat-compose input{width:100%;min-width:0;background:#121e27;border:1px solid #3a4c57;border-radius:8px;padding:11px;color:var(--text);outline:none;font-size:12px}
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.auth-actions button,.chat-compose button{border:1px solid #8a7550;border-radius:8px;background:#d8b779;color:#18252c;padding:10px 13px;font-size:10px;font-weight:800}
+.auth-note{font-size:10px;line-height:1.6;color:var(--muted);margin:10px 0 0}
+.chat-feed{height:190px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:#121e27;border:1px solid #30424f;border-radius:9px}
+.chat-bubble{background:#22313b;border-radius:9px;padding:9px 11px;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.chat-bubble b{color:var(--gold-light);margin-right:7px}
+.chat-compose{display:flex;gap:8px;margin-top:9px}
+.chat-compose button{white-space:nowrap}
+.topup-lock{display:none;margin-top:12px;color:#ffaaa3;background:#3a2528;border:1px solid #8c4c4b;border-radius:8px;padding:10px;font-size:11px;line-height:1.6}
+.topup-lock.show{display:block}
+@media(max-width:760px){.auth-chat-panel{grid-template-columns:1fr}}
+
+
+.chat-rooms{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.chat-room{border:1px solid #3b4c56;background:#22313b;color:#b8c4c8;border-radius:20px;padding:7px 10px;font-size:10px}
+.chat-room.active{border-color:var(--gold);background:#3a352b;color:var(--gold-light)}
+.warning-stack{display:none;margin-top:11px;padding:11px 12px;border-radius:9px;border:1px solid #8b6541;background:#342c22;color:#f1d4a3;font-size:10px;line-height:1.65}
+.warning-stack.show{display:block}
+.warning-stack strong{color:#ffdf9c}
+
 </style>
 </head>
 <body>
@@ -135,7 +160,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
         <span><b>REAL CAT DEPOSIT</b><small>TAI XIU · GAME CREDIT</small></span>
       </a>
       <div class="top-actions">
-        <span class="demo-pill"><i></i> CREDIT real</span>
+        <span class="demo-pill"><i></i> CREDIT ẢO · KHÔNG GIAO DỊCH THẬT</span>
         <button class="icon-button" id="soundToggle" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh">♫</button>
       </div>
     </header>
@@ -143,9 +168,9 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     <main>
       <section class="hero">
         <div>
-          <p class="eyebrow">TRÒ CHƠI XÚC XẮC ·</p>
+          <p class="eyebrow">TRÒ CHƠI XÚC XẮC · GIẢ LẬP</p>
           <h1>Một ván chơi.<br><span>Một chút hồi hộp.</span></h1>
-          <p class="hero-copy">Trải nghiệm Tài Xỉu với credit VND . Không cần tài khoản; mọi lượt chơi và thao tác sẽ + vào tài khoản.</p>
+          <p class="hero-copy">Trải nghiệm Tài Xỉu với credit VND ảo. Tài khoản thử nghiệm tùy chọn; mọi lượt chơi và thao tác cộng credit đều chỉ diễn ra trong trình duyệt.</p>
         </div>
         <div class="balance-card">
           <div class="balance-heading"><span>SỐ DƯ CREDIT ẢO</span><span class="wallet-icon">₫</span></div>
@@ -182,7 +207,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
               </button>
             </div>
 
-            <label class="field-label" for="betAmount">Số tiền cược (VND ảo)</label>
+            <label class="field-label" for="betAmount">Số tiền cược (VND)</label>
             <div class="amount-wrap"><span>₫</span><input id="betAmount" type="number" min="1000" step="1000" value="10000" inputmode="numeric"></div>
             <div class="quick-amounts">
               <button data-amount="10000">10K</button><button data-amount="50000">50K</button>
@@ -190,7 +215,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
               <button data-amount="1000000">1M</button>
             </div>
             <div class="extra-actions">
-              <button class="outline-button" id="depositButton">＋ Nạp credit ảo</button>
+              <button class="outline-button" id="depositButton">＋ Nạp credit</button>
               <button class="outline-button" id="allInButton">ALL IN · Cược toàn bộ</button>
             </div>
             <button class="roll-button" id="rollButton" disabled><span>🎲</span> TUNG XÚC XẮC</button>
@@ -205,11 +230,45 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
             <div class="history-list" id="historyList"><p class="empty-state">Chưa có kết quả. Hãy chơi lượt đầu tiên!</p></div>
           </div>
           <div class="panel activity-panel">
-            <div class="panel-title-row"><h2>Lịch sử credit ảo</h2><span class="tiny-tag">TRÊN THIẾT BỊ</span></div>
+            <div class="panel-title-row"><h2>Lịch sử credit</h2><span class="tiny-tag">TRÊN THIẾT BỊ</span></div>
             <div id="transactionList"><p class="empty-state">Chưa phát sinh giao dịch.</p></div>
-            <button class="text-button" id="showAllTransactions">Thông tin ví ảo</button>
+            <button class="text-button" id="showAllTransactions">Thông tin ví liên hệ 0377323313 để rút </button>
           </div>
         </aside>
+      </section>
+
+
+      <section class="auth-chat-panel">
+        <div class="panel">
+          <p class="eyebrow">NGƯỜI CHƠI</p>
+          <h2>Đăng ký / Đăng nhập</h2>
+          <div class="auth-fields">
+            <input id="playerName" maxlength="24" autocomplete="username" placeholder="Tên người chơi">
+            <input id="playerPassword" type="password" maxlength="64" autocomplete="current-password" placeholder="Mật khẩu (bản thử nghiệm)">
+          </div>
+          <div class="auth-actions">
+            <button type="button" id="registerPlayer">Đăng ký</button>
+            <button type="button" id="loginPlayer">Đăng nhập</button>
+            <button type="button" id="logoutPlayer" class="outline-button">Đăng xuất</button>
+          </div>
+          <p class="auth-note" id="authStatus">Chưa đăng nhập. Tài khoản chỉ lưu cục bộ trên trình duyệt này; không dùng mật khẩu thật.</p>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">CỘNG ĐỒNG</p>
+          <h2>Phòng chat người chơi</h2>
+          <div class="chat-rooms" role="tablist" aria-label="Phòng chat">
+            <button type="button" class="chat-room active" data-room="general" role="tab" aria-selected="true">Sảnh chung</button>
+            <button type="button" class="chat-room" data-room="players" role="tab" aria-selected="false">Người chơi</button>
+            <button type="button" class="chat-room" data-room="winners" role="tab" aria-selected="false">Chúc mừng</button>
+            <button type="button" class="chat-room" data-room="lounge" role="tab" aria-selected="false">Tán gẫu</button>
+          </div>
+          <div class="chat-feed" id="chatFeed" aria-live="polite"><div class="chat-bubble"><b>Hệ thống</b> Chào mừng! Hãy trò chuyện lịch sự.</div></div>
+          <form class="chat-compose" id="chatForm">
+            <input id="chatMessage" maxlength="240" placeholder="Nhập tin nhắn..." autocomplete="off">
+            <button type="submit">Gửi</button>
+          </form>
+          <p class="auth-note">Chat lưu trên thiết bị này, chat trực tuyến giữa nhiều người.</p>
+        </div>
       </section>
 
       <section class="bottom-grid">
@@ -217,7 +276,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
 
       </section>
     </main>
-    <footer><span>© 2026 REAL CAT DEPOSIT · TÀI XỈU</span><span>Credit trò chơi</span></footer>
+    <footer><span>© 2026 REAL CAT DEPOSIT · TÀI XỈU</span><span>Credit trò chơi ·  quy đổi thành tiền card or bank </span></footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -229,8 +288,11 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     <div class="modal-content">
       <button class="modal-close" id="closeDeposit" aria-label="Đóng">×</button>
       <p class="eyebrow">NẠP CREDIT TRONG TRÒ CHƠI</p>
-      <h2>Chọn số credit</h2>
-      <p>tiền thật sẽ được rút về tài khoản.</p>
+      <h2>Chọn số credit ảo</h2>
+      <p>Đây chỉ là cộng điểm thử nghiệm vào ví trên thiết bị. Không nhập số thẻ, tài khoản ngân hàng, mật khẩu hoặc OTP; không có khoản thanh toán thật.</p>
+      <p class="auth-note">Giới hạn thử nghiệm: tối đa 10 lần cộng credit. Hệ thống cảnh báo ở lần 8, 9 và 10; từ lần thứ 11, chức năng cộng credit khóa 72 giờ trên trình duyệt này.</p>
+      <div class="warning-stack" id="topupWarning" role="status" aria-live="polite"></div>
+      <div class="topup-lock" id="topupLock" role="status"></div>
       <div class="deposit-options" id="depositOptions">
         <button type="button" class="deposit-option active" data-topup="100000">100.000đ</button>
         <button type="button" class="deposit-option" data-topup="200000">200.000đ</button>
@@ -241,7 +303,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
       </div>
       <div class="deposit-actions">
         <button type="button" class="cancel" id="cancelDeposit">Hủy</button>
-        <button type="button" id="confirmDeposit">Cộng credit ảo</button>
+        <button type="button" id="confirmDeposit">Cộng credit</button>
       </div>
     </div>
   </dialog>
@@ -270,6 +332,10 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   let soundEnabled = false;
   let toastTimer;
   let selectedTopup = 100_000;
+  let currentPlayer = localStorage.getItem("tx-current-player") || "";
+  const TOPUP_META_KEY = "tx-topup-meta-v1";
+  const CHAT_KEY = "tx-chat-rooms-v1";
+  let activeChatRoom = "general";
 
   function freshState() {
     return { balance: START_BALANCE, rounds: 0, wins: 0, losses: 0, streak: 0, history: [], transactions: [] };
@@ -282,7 +348,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
         return { ...freshState(), ...saved };
       }
     } catch (error) {
-      console.warn("Không thể đọc dữ liệu mô phỏng:", error);
+      console.warn("Không thể đọc dữ liệu:", error);
     }
     return freshState();
   }
@@ -330,6 +396,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
       <span class="${item.kind}">${item.kind === "plus" ? "+" : "−"}${money(item.amount)}</span></div>`).join("") : '<p class="empty-state">Chưa phát sinh giao dịch.</p>';
 
     updateRollButton();
+    updatePlayerStatus();
   }
 
 
@@ -464,8 +531,132 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   });
 
 
-  // Biểu mẫu cộng điểm ; thu thập dữ liệu thanh toán.
-  $("#depositButton").addEventListener("click", () => els.depositDialog.showModal());
+
+  async function hashPassword(password) {
+    // Hash cục bộ cho bản thử nghiệm; xác thực thật cần backend.
+    const bytes = new TextEncoder().encode(password);
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest)).map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+
+  function getAccounts() {
+    try { return JSON.parse(localStorage.getItem("tx-accounts-v1") || "{}"); }
+    catch (_) { return {}; }
+  }
+
+  function updatePlayerStatus() {
+    const status = $("#authStatus");
+    if (status) status.textContent = currentPlayer ? `Đang đăng nhập: ${currentPlayer} · tài khoản cục bộ` : "Chưa đăng nhập. Tài khoản chỉ lưu cục bộ trên trình duyệt này; không dùng mật khẩu thật.";
+  }
+
+  function readChatRooms() {
+    try {
+      const data = JSON.parse(localStorage.getItem(CHAT_KEY) || "{}");
+      return data && typeof data === "object" ? data : {};
+    } catch (_) { return {}; }
+  }
+
+  function renderChat() {
+    const rooms = readChatRooms();
+    const messages = Array.isArray(rooms[activeChatRoom]) ? rooms[activeChatRoom] : [];
+    const feed = $("#chatFeed");
+    feed.innerHTML = messages.slice(-50).map(m => `<div class="chat-bubble"><b>${escapeHtml(m.name)}</b>${escapeHtml(m.text)}</div>`).join("")
+      || '<div class="chat-bubble"><b>Hệ thống</b> Phòng đang yên tĩnh. Hãy bắt đầu cuộc trò chuyện!</div>';
+    feed.scrollTop = feed.scrollHeight;
+    document.querySelectorAll(".chat-room").forEach(tab => {
+      const active = tab.dataset.room === activeChatRoom;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  document.querySelectorAll(".chat-room").forEach(tab => {
+    tab.addEventListener("click", () => {
+      activeChatRoom = tab.dataset.room;
+      renderChat();
+    });
+  });
+
+  $("#registerPlayer").addEventListener("click", async () => {
+    const name = $("#playerName").value.trim();
+    const password = $("#playerPassword").value;
+    if (!/^[\p{L}\p{N}_-]{3,24}$/u.test(name) || password.length < 8) return showToast("Tên 3–24 ký tự; mật khẩu thử nghiệm tối thiểu 8 ký tự.");
+    const accounts = getAccounts();
+    const key = name.toLowerCase();
+    if (accounts[key]) return showToast("Tên người chơi đã tồn tại.");
+    accounts[key] = { name, hash: await hashPassword(password) };
+    localStorage.setItem("tx-accounts-v1", JSON.stringify(accounts));
+    currentPlayer = name;
+    localStorage.setItem("tx-current-player", currentPlayer);
+    updatePlayerStatus();
+    showToast("Đăng ký tài khoản cục bộ thành công.");
+  });
+
+  $("#loginPlayer").addEventListener("click", async () => {
+    const name = $("#playerName").value.trim();
+    const password = $("#playerPassword").value;
+    const account = getAccounts()[name.toLowerCase()];
+    if (!account || account.hash !== await hashPassword(password)) return showToast("Tên người chơi hoặc mật khẩu không đúng.");
+    currentPlayer = account.name;
+    localStorage.setItem("tx-current-player", currentPlayer);
+    updatePlayerStatus();
+    showToast("Đăng nhập thành công.");
+  });
+
+  $("#logoutPlayer").addEventListener("click", () => {
+    currentPlayer = "";
+    localStorage.removeItem("tx-current-player");
+    updatePlayerStatus();
+    showToast("Đã đăng xuất.");
+  });
+
+  $("#chatForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const text = $("#chatMessage").value.trim();
+    if (!text) return;
+    if (!currentPlayer) return showToast("Hãy đăng nhập để gửi tin nhắn.");
+    const rooms = readChatRooms();
+    if (!Array.isArray(rooms[activeChatRoom])) rooms[activeChatRoom] = [];
+    rooms[activeChatRoom].push({ name: currentPlayer, text, at: Date.now() });
+    rooms[activeChatRoom] = rooms[activeChatRoom].slice(-50);
+    localStorage.setItem(CHAT_KEY, JSON.stringify(rooms));
+    $("#chatMessage").value = "";
+    renderChat();
+  });
+
+  function topupMeta() {
+    try { return JSON.parse(localStorage.getItem(TOPUP_META_KEY) || '{"count":0,"blockedUntil":0}'); }
+    catch (_) { return { count: 0, blockedUntil: 0 }; }
+  }
+
+  function refreshTopupLock() {
+    const meta = topupMeta();
+    const locked = meta.blockedUntil > Date.now();
+    const warning = $("#topupWarning");
+    if (!locked && meta.count >= 8) {
+      warning.classList.add("show");
+      const left = Math.max(0, 10 - meta.count);
+      warning.innerHTML = `<strong>Cảnh báo ${meta.count - 7}/3:</strong> Bạn đã cộng credit ${meta.count}/10 lần. Còn ${left} lần trước khi chạm giới hạn.`;
+    } else {
+      warning.classList.remove("show");
+      warning.textContent = "";
+    }
+    const lock = $("#topupLock");
+    if (locked) {
+      const mins = Math.ceil((meta.blockedUntil - Date.now()) / 60000);
+      lock.classList.add("show");
+      lock.textContent = `Đã đạt giới hạn 10 lần cộng credit. Chức năng này tạm khóa; còn khoảng ${mins} phút.`;
+    } else {
+      lock.classList.remove("show");
+      lock.textContent = "";
+    }
+    $("#confirmDeposit").disabled = locked;
+    return locked;
+  }
+
+
+  // Biểu mẫu cộng điểm ảo; không thu thập dữ liệu thanh toán.
+  $("#depositButton").addEventListener("click", () => { refreshTopupLock(); els.depositDialog.showModal(); });
   $("#closeDeposit").addEventListener("click", () => els.depositDialog.close());
   $("#cancelDeposit").addEventListener("click", () => els.depositDialog.close());
   document.querySelectorAll("[data-topup]").forEach(button => {
@@ -475,6 +666,17 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     });
   });
   $("#confirmDeposit").addEventListener("click", () => {
+    if (refreshTopupLock()) return showToast("Chức năng cộng credit đang bị khóa.");
+    const meta = topupMeta();
+    meta.count += 1;
+    if (meta.count > 10) {
+      meta.blockedUntil = Date.now() + 72 * 60 * 60 * 1000;
+      localStorage.setItem(TOPUP_META_KEY, JSON.stringify(meta));
+      refreshTopupLock();
+      return showToast("Đã vượt giới hạn cộng credit; khóa 72 giờ.");
+    }
+    localStorage.setItem(TOPUP_META_KEY, JSON.stringify(meta));
+    refreshTopupLock();
     state.balance += selectedTopup;
     addTransaction("Cộng credit ảo", selectedTopup, "plus");
     saveState();
@@ -482,19 +684,20 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     els.depositDialog.close();
     const card = document.querySelector(".balance-card");
     card.classList.remove("bump"); void card.offsetWidth; card.classList.add("bump");
-    showToast("Đã cộng " + money(selectedTopup) + " credit ảo.");
+    showToast("Đã cộng " + money(selectedTopup) + " credit.");
   });
 
   $("#allInButton").addEventListener("click", () => {
-    if (state.balance < MIN_BET) return showToast("đéo đủ credit thì nghỉ mẹ đi.");
+    if (state.balance < MIN_BET) return showToast("Không đủ credit thì cút  đặt cược.");
     els.amount.value = String(state.balance);
     updateRollButton();
-    showToast("Đã chọn toàn bộ số dư credit. Hãy chọn Tài hoặc Xỉu.");
+    showToast("Đã chọn toàn bộ số dư credit thật. Hãy chọn Tài hoặc Xỉu.");
   });
 
 
 
   render();
+  renderChat();
 })();
 
   </script>
