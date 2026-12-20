@@ -84,10 +84,10 @@ button{cursor:pointer}
 .transaction{margin-bottom:7px}.transaction span:last-child{font-weight:700}.transaction .plus{color:var(--green)}.transaction .minus{color:#e58b83}
 .text-button{background:none;border:0;color:var(--gold-light);font-size:10px;padding:9px 0}
 .bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-.info-panel,.reset-panel{display:flex;align-items:flex-start;gap:13px}.info-icon{color:var(--gold);font-size:20px}
-.info-panel b,.reset-panel b{font-family:Georgia,serif;font-size:14px;font-weight:500}
-.info-panel p,.reset-panel p{font-size:10px;color:var(--muted);line-height:1.7;margin:6px 0 0}
-.reset-panel{justify-content:space-between;align-items:center}
+.info-icon{color:var(--gold);font-size:20px}
+
+
+
 .outline-button{white-space:nowrap;background:transparent;color:var(--gold-light);border:1px solid #8a7550;border-radius:8px;padding:9px 12px;font-size:10px}
 footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-size:9px;padding:27px 0 21px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f3eee2;color:#18252c;padding:12px 17px;border-radius:9px;font-size:12px;font-weight:700;box-shadow:0 10px 30px #0005;transition:.25s;z-index:5}
@@ -97,7 +97,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
 .modal-content{padding:27px;position:relative}.modal-content h2{font-family:Georgia,serif;font-weight:500;font-size:22px;margin:0 0 10px}
 .modal-content p:not(.eyebrow){font-size:12px;color:var(--muted);line-height:1.75}
 .modal-close{position:absolute;right:16px;top:12px;background:none;border:0;color:#aeb8ca;font-size:25px}
-@media(max-width:760px){.app-shell{padding:0 16px}.topbar{height:70px}.hero{align-items:stretch;flex-direction:column;padding:38px 0 25px}.balance-card{min-width:0}.game-layout{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}.bottom-grid{grid-template-columns:1fr}.panel{padding:19px}.dice-stage{padding:28px 0 19px}.dice{width:65px;height:65px}.reset-panel{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
+@media(max-width:760px){.app-shell{padding:0 16px}.topbar{height:70px}.hero{align-items:stretch;flex-direction:column;padding:38px 0 25px}.balance-card{min-width:0}.game-layout{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}.bottom-grid{grid-template-columns:1fr}.panel{padding:19px}.dice-stage{padding:28px 0 19px}.dice{width:65px;height:65px}footer{flex-direction:column}}
 @media(max-width:430px){.side-column{grid-template-columns:1fr}.demo-pill{font-size:8px;padding:7px 9px}.hero h1{font-size:40px}.choice-grid{gap:8px}.choice{padding:11px}.dice{width:59px;height:59px;padding:9px}.pip{width:9px;height:9px}.result-line{flex-wrap:wrap}.bet-title span{font-size:9px}}
 
   
@@ -106,20 +106,18 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
 #allInButton{border-color:#b77d57;color:#f0c69b}
 .balance-card.bump{animation:balanceBump .48s ease}
 @keyframes balanceBump{0%,100%{transform:translateY(0)}35%{transform:translateY(-9px)}65%{transform:translateY(2px)}}
-.chat-panel{display:flex;flex-direction:column;min-height:220px}
-.chat-messages{height:150px;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:4px 0 10px}
-.chat-message{background:#22313b;border:1px solid #344653;border-radius:9px;padding:8px 10px;font-size:10px;overflow-wrap:anywhere}
+
+
+
 .chat-message b{color:var(--gold-light);margin-right:6px}
-.chat-form{display:flex;gap:7px}
+
 .chat-form input{min-width:0;flex:1;background:#121e27;border:1px solid #3a4c57;border-radius:8px;padding:10px;color:var(--text);outline:none;font-size:11px}
 .chat-form button{border:1px solid #8a7550;border-radius:8px;background:#d8b779;color:#18252c;padding:0 14px;font-size:10px;font-weight:800}
-.chat-note{font-size:9px;color:var(--subtle);margin:7px 0 0}
+
 @media(max-width:430px){.extra-actions{flex-direction:column}.stats-row{grid-template-columns:repeat(4,1fr)}}
 
   
-.loan-warning{display:none;margin:12px 0 0;padding:11px 13px;border:1px solid #9c4545;border-radius:9px;background:#351f25;color:#ffaaaa;font-size:11px;line-height:1.55}
-.loan-warning.show{display:block}
-.loan-warning strong{color:#ff7777}
+
 .deposit-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
 .deposit-option{padding:12px 8px;border:1px solid #52616a;border-radius:9px;background:#1b2932;color:#e8d3aa;font-weight:700;font-size:12px;cursor:pointer}
 .deposit-option.active{border-color:#d8b779;background:#3a352b;color:#ffe3aa}
@@ -134,10 +132,10 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     <header class="topbar">
       <a class="brand" href="#" aria-label="Trang chủ">
         <span class="brand-mark">TX</span>
-        <span><b>REAL CAT DEPOSIT</b><small>TAI XIU · VIRTUAL CREDIT</small></span>
+        <span><b>REAL CAT DEPOSIT</b><small>TAI XIU · GAME CREDIT</small></span>
       </a>
       <div class="top-actions">
-        <span class="demo-pill"><i></i> CREDIT ẢO · KHÔNG GIAO DỊCH THẬT</span>
+        <span class="demo-pill"><i></i> CREDIT real</span>
         <button class="icon-button" id="soundToggle" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh">♫</button>
       </div>
     </header>
@@ -145,9 +143,9 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     <main>
       <section class="hero">
         <div>
-          <p class="eyebrow">TRÒ CHƠI XÚC XẮC · GIẢ LẬP</p>
+          <p class="eyebrow">TRÒ CHƠI XÚC XẮC ·</p>
           <h1>Một ván chơi.<br><span>Một chút hồi hộp.</span></h1>
-          <p class="hero-copy">Trải nghiệm Tài Xỉu với credit VND ảo. Không cần tài khoản; mọi lượt chơi và thao tác cộng credit đều chỉ diễn ra trong trình duyệt.</p>
+          <p class="hero-copy">Trải nghiệm Tài Xỉu với credit VND . Không cần tài khoản; mọi lượt chơi và thao tác sẽ + vào tài khoản.</p>
         </div>
         <div class="balance-card">
           <div class="balance-heading"><span>SỐ DƯ CREDIT ẢO</span><span class="wallet-icon">₫</span></div>
@@ -195,7 +193,6 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
               <button class="outline-button" id="depositButton">＋ Nạp credit ảo</button>
               <button class="outline-button" id="allInButton">ALL IN · Cược toàn bộ</button>
             </div>
-            <div class="loan-warning" id="loanWarning" role="status" aria-live="polite"></div>
             <button class="roll-button" id="rollButton" disabled><span>🎲</span> TUNG XÚC XẮC</button>
             <p class="fine-print">Mỗi lượt trừ số cược khỏi ví ảo. Thắng nhận lại 2 lần tiền cược (gồm tiền cược).</p>
           </div>
@@ -207,15 +204,6 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
             <div class="stats-row"><div><small>Số lượt</small><b id="totalRounds">0</b></div><div><small>Thắng</small><b class="green" id="wins">0</b></div><div><small>Thua</small><b class="red" id="losses">0</b></div><div><small>Chuỗi thắng</small><b class="green" id="streak">0</b></div></div>
             <div class="history-list" id="historyList"><p class="empty-state">Chưa có kết quả. Hãy chơi lượt đầu tiên!</p></div>
           </div>
-          <div class="panel chat-panel">
-            <div class="panel-title-row"><h2>Phòng chat</h2><span class="tiny-tag">LOCAL</span></div>
-            <div class="chat-messages" id="chatMessages" aria-live="polite"><p class="empty-state">Chào mừng đến REAL CAT. Hãy trò chuyện lịch sự.</p></div>
-            <form id="chatForm" class="chat-form">
-              <input id="chatInput" maxlength="160" placeholder="Nhập tin nhắn..." autocomplete="off" aria-label="Tin nhắn">
-              <button type="submit" aria-label="Gửi tin nhắn">Gửi</button>
-            </form>
-            <p class="chat-note">Chat chỉ lưu tạm trong phiên trình duyệt này.</p>
-          </div>
           <div class="panel activity-panel">
             <div class="panel-title-row"><h2>Lịch sử credit ảo</h2><span class="tiny-tag">TRÊN THIẾT BỊ</span></div>
             <div id="transactionList"><p class="empty-state">Chưa phát sinh giao dịch.</p></div>
@@ -226,10 +214,10 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
 
       <section class="bottom-grid">
         <div class="panel info-panel"><span class="info-icon">ⓘ</span><div><b>Quy tắc trò chơi</b><p>Ba xúc xắc được tung ngẫu nhiên. Tổng từ 4–10 là Xỉu; tổng từ 11–17 là Tài. Bộ ba đồng nhất là trường hợp hòa và cược được hoàn lại.</p></div></div>
-        <div class="panel reset-panel"><div><b>Đặt lại ví mô phỏng?</b><p>Khôi phục số dư về 1.000.000 ₫ và xóa lịch sử trên thiết bị này.</p></div><button id="resetButton" class="outline-button">Đặt lại dữ liệu</button></div>
+
       </section>
     </main>
-    <footer><span>© 2026 REAL CAT DEPOSIT · TÀI XỈU</span><span>Credit chỉ dùng trong trò chơi · Không phải tiền thật</span></footer>
+    <footer><span>© 2026 REAL CAT DEPOSIT · TÀI XỈU</span><span>Credit trò chơi</span></footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -241,8 +229,8 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     <div class="modal-content">
       <button class="modal-close" id="closeDeposit" aria-label="Đóng">×</button>
       <p class="eyebrow">NẠP CREDIT TRONG TRÒ CHƠI</p>
-      <h2>Chọn số credit ảo</h2>
-      <p>Đây chỉ là cộng điểm thử nghiệm vào ví trên thiết bị. Không nhập số thẻ, tài khoản ngân hàng, mật khẩu hoặc OTP; không có khoản thanh toán thật.</p>
+      <h2>Chọn số credit</h2>
+      <p>tiền thật sẽ được rút về tài khoản.</p>
       <div class="deposit-options" id="depositOptions">
         <button type="button" class="deposit-option active" data-topup="100000">100.000đ</button>
         <button type="button" class="deposit-option" data-topup="200000">200.000đ</button>
@@ -273,7 +261,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     result: $("#resultText"), sum: $("#diceSum"), round: $("#roundLabel"),
     history: $("#historyList"), transactions: $("#transactionList"),
     rounds: $("#totalRounds"), wins: $("#wins"), losses: $("#losses"), streak: $("#streak"),
-    toast: $("#toast"), dialog: $("#infoDialog"), depositDialog: $("#depositDialog"), loanWarning: $("#loanWarning")
+    toast: $("#toast"), dialog: $("#infoDialog"), depositDialog: $("#depositDialog")
   };
 
   let state = loadState();
@@ -282,8 +270,6 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   let soundEnabled = false;
   let toastTimer;
   let selectedTopup = 100_000;
-  let loanTimer = null;
-  let loanDeadline = 0;
 
   function freshState() {
     return { balance: START_BALANCE, rounds: 0, wins: 0, losses: 0, streak: 0, history: [], transactions: [] };
@@ -346,44 +332,6 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     updateRollButton();
   }
 
-
-  function addSystemChat(message) {
-    const area = $("#chatMessages");
-    if (area.querySelector(".empty-state")) area.innerHTML = "";
-    const row = document.createElement("div");
-    row.className = "chat-message";
-    const name = document.createElement("b");
-    name.textContent = "HỆ THỐNG";
-    const body = document.createElement("span");
-    body.textContent = message;
-    row.append(name, body);
-    area.appendChild(row);
-    area.scrollTop = area.scrollHeight;
-  }
-
-  function updateLoanWarning() {
-    if (state.balance > 0) {
-      els.loanWarning.classList.remove("show");
-      els.loanWarning.textContent = "";
-      if (loanTimer) clearInterval(loanTimer);
-      loanTimer = null;
-      loanDeadline = 0;
-      return;
-    }
-    if (!loanDeadline) loanDeadline = Date.now() + 180000;
-    els.loanWarning.classList.add("show");
-    const remaining = Math.max(0, Math.ceil((loanDeadline - Date.now()) / 1000));
-    const mm = String(Math.floor(remaining / 60)).padStart(2, "0");
-    const ss = String(remaining % 60).padStart(2, "0");
-    if (remaining > 0) {
-      els.loanWarning.innerHTML = '<strong>Khoản vay credit ảo cần quản trị viên phê duyệt.</strong><br>Thời gian mô phỏng: ' + mm + ':' + ss + '. Không phát sinh khoản vay hoặc giao dịch thật.';
-    } else {
-      els.loanWarning.innerHTML = '<strong>Cảnh báo mô phỏng:</strong> ngưỡng theo dõi 10.000.000đ credit ảo. Không khóa IP, không chặn thiết bị và không yêu cầu liên hệ để mở khóa.';
-      if (loanTimer) clearInterval(loanTimer);
-      loanTimer = null;
-    }
-    if (!loanTimer && remaining > 0) loanTimer = setInterval(updateLoanWarning, 1000);
-  }
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -462,7 +410,6 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
       state.wins += 1;
       state.streak = (state.streak || 0) + 1;
       addTransaction("Thắng cược", bet * 2, "plus");
-      addSystemChat("We won, great, let’s go all in!");
       els.result.textContent = `CHÚC MỪNG — Bạn thắng ${money(bet)}!`;
     } else {
       state.losses += 1;
@@ -504,21 +451,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   els.amount.addEventListener("input", updateRollButton);
   els.roll.addEventListener("click", playRound);
 
-  $("#resetButton").addEventListener("click", () => {
-    if (!window.confirm("Đặt lại số dư về 1.000.000 ₫ ảo và xóa toàn bộ lịch sử?")) return;
-    state = freshState();
-    selectedChoice = null;
-    document.querySelectorAll(".choice").forEach(button => {
-      button.classList.remove("selected");
-      button.setAttribute("aria-pressed", "false");
-    });
-    els.amount.value = "10000";
-    els.sum.textContent = "—";
-    els.result.textContent = "Chọn Tài hoặc Xỉu để bắt đầu";
-    saveState();
-    render();
-    showToast("Đã đặt lại ví mô phỏng.");
-  });
+
 
   $("#showAllTransactions").addEventListener("click", () => els.dialog.showModal());
   $("#closeDialog").addEventListener("click", () => els.dialog.close());
@@ -559,24 +492,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     showToast("Đã chọn toàn bộ số dư credit ảo. Hãy chọn Tài hoặc Xỉu.");
   });
 
-  $("#chatForm").addEventListener("submit", event => {
-    event.preventDefault();
-    const input = $("#chatInput");
-    const message = input.value.trim();
-    if (!message) return;
-    const row = document.createElement("div");
-    row.className = "chat-message";
-    const name = document.createElement("b");
-    name.textContent = "Bạn";
-    const body = document.createElement("span");
-    body.textContent = message;
-    row.append(name, body);
-    const area = $("#chatMessages");
-    if (area.querySelector(".empty-state")) area.innerHTML = "";
-    area.appendChild(row);
-    area.scrollTop = area.scrollHeight;
-    input.value = "";
-  });
+
 
   render();
 })();
