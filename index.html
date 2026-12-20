@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101923">
-  <meta name="description" content="Trò chơi Tài Xỉu mô phỏng với số dư VND ảo, không cần đăng ký hoặc đăng nhập.">
+  <meta name="description" content="Trò chơi Tài Xỉu.">
   <title>REAL CAT DEPOSIT — Tài Xỉu</title>
   <style>
 :root{
@@ -464,7 +464,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   });
 
 
-  // Biểu mẫu cộng điểm ảo; không thu thập dữ liệu thanh toán.
+  // Biểu mẫu cộng điểm ; thu thập dữ liệu thanh toán.
   $("#depositButton").addEventListener("click", () => els.depositDialog.showModal());
   $("#closeDeposit").addEventListener("click", () => els.depositDialog.close());
   $("#cancelDeposit").addEventListener("click", () => els.depositDialog.close());
@@ -486,10 +486,10 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   });
 
   $("#allInButton").addEventListener("click", () => {
-    if (state.balance < MIN_BET) return showToast("Không đủ credit ảo để đặt cược.");
+    if (state.balance < MIN_BET) return showToast("đéo đủ credit thì nghỉ mẹ đi.");
     els.amount.value = String(state.balance);
     updateRollButton();
-    showToast("Đã chọn toàn bộ số dư credit ảo. Hãy chọn Tài hoặc Xỉu.");
+    showToast("Đã chọn toàn bộ số dư credit. Hãy chọn Tài hoặc Xỉu.");
   });
 
 
