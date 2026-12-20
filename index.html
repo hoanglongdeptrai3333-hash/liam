@@ -116,7 +116,18 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
 .chat-note{font-size:9px;color:var(--subtle);margin:7px 0 0}
 @media(max-width:430px){.extra-actions{flex-direction:column}.stats-row{grid-template-columns:repeat(4,1fr)}}
 
-  </style>
+  
+.loan-warning{display:none;margin:12px 0 0;padding:11px 13px;border:1px solid #9c4545;border-radius:9px;background:#351f25;color:#ffaaaa;font-size:11px;line-height:1.55}
+.loan-warning.show{display:block}
+.loan-warning strong{color:#ff7777}
+.deposit-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.deposit-option{padding:12px 8px;border:1px solid #52616a;border-radius:9px;background:#1b2932;color:#e8d3aa;font-weight:700;font-size:12px;cursor:pointer}
+.deposit-option.active{border-color:#d8b779;background:#3a352b;color:#ffe3aa}
+.deposit-actions{display:flex;gap:9px;margin-top:14px}
+.deposit-actions button{flex:1;min-height:42px;border-radius:8px;border:1px solid #8a7550;background:#d8b779;color:#18252c;font-weight:800;cursor:pointer}
+.deposit-actions .cancel{background:transparent;color:#d8d9d3;border-color:#52616a}
+
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -181,9 +192,10 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
               <button data-amount="1000000">1M</button>
             </div>
             <div class="extra-actions">
-              <button class="outline-button" id="depositButton">＋ Nhận credit ảo</button>
+              <button class="outline-button" id="depositButton">＋ Nạp credit ảo</button>
               <button class="outline-button" id="allInButton">ALL IN · Cược toàn bộ</button>
             </div>
+            <div class="loan-warning" id="loanWarning" role="status" aria-live="polite"></div>
             <button class="roll-button" id="rollButton" disabled><span>🎲</span> TUNG XÚC XẮC</button>
             <p class="fine-print">Mỗi lượt trừ số cược khỏi ví ảo. Thắng nhận lại 2 lần tiền cược (gồm tiền cược).</p>
           </div>
@@ -224,6 +236,28 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   <dialog id="infoDialog" class="modal">
     <div class="modal-content"><button class="modal-close" id="closeDialog" aria-label="Đóng">×</button><p class="eyebrow">THÔNG TIN MÔ PHỎNG</p><h2>Số dư chỉ là dữ liệu thử nghiệm</h2><p>Ứng dụng này không kết nối ngân hàng, ví điện tử, nhà mạng hoặc cổng thanh toán. Không thể nạp, rút, quy đổi hay chuyển số dư thành tiền thật.</p><button class="roll-button" id="confirmDialog">Đã hiểu</button></div>
   </dialog>
+
+  <dialog id="depositDialog" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeDeposit" aria-label="Đóng">×</button>
+      <p class="eyebrow">NẠP CREDIT TRONG TRÒ CHƠI</p>
+      <h2>Chọn số credit ảo</h2>
+      <p>Đây chỉ là cộng điểm thử nghiệm vào ví trên thiết bị. Không nhập số thẻ, tài khoản ngân hàng, mật khẩu hoặc OTP; không có khoản thanh toán thật.</p>
+      <div class="deposit-options" id="depositOptions">
+        <button type="button" class="deposit-option active" data-topup="100000">100.000đ</button>
+        <button type="button" class="deposit-option" data-topup="200000">200.000đ</button>
+        <button type="button" class="deposit-option" data-topup="300000">300.000đ</button>
+        <button type="button" class="deposit-option" data-topup="500000">500.000đ</button>
+        <button type="button" class="deposit-option" data-topup="700000">700.000đ</button>
+        <button type="button" class="deposit-option" data-topup="1000000">1.000.000đ</button>
+      </div>
+      <div class="deposit-actions">
+        <button type="button" class="cancel" id="cancelDeposit">Hủy</button>
+        <button type="button" id="confirmDeposit">Cộng credit ảo</button>
+      </div>
+    </div>
+  </dialog>
+
   <script>
 (() => {
   "use strict";
@@ -239,7 +273,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     result: $("#resultText"), sum: $("#diceSum"), round: $("#roundLabel"),
     history: $("#historyList"), transactions: $("#transactionList"),
     rounds: $("#totalRounds"), wins: $("#wins"), losses: $("#losses"), streak: $("#streak"),
-    toast: $("#toast"), dialog: $("#infoDialog")
+    toast: $("#toast"), dialog: $("#infoDialog"), depositDialog: $("#depositDialog"), loanWarning: $("#loanWarning")
   };
 
   let state = loadState();
@@ -247,6 +281,9 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   let isRolling = false;
   let soundEnabled = false;
   let toastTimer;
+  let selectedTopup = 100_000;
+  let loanTimer = null;
+  let loanDeadline = 0;
 
   function freshState() {
     return { balance: START_BALANCE, rounds: 0, wins: 0, losses: 0, streak: 0, history: [], transactions: [] };
@@ -307,6 +344,45 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
       <span class="${item.kind}">${item.kind === "plus" ? "+" : "−"}${money(item.amount)}</span></div>`).join("") : '<p class="empty-state">Chưa phát sinh giao dịch.</p>';
 
     updateRollButton();
+  }
+
+
+  function addSystemChat(message) {
+    const area = $("#chatMessages");
+    if (area.querySelector(".empty-state")) area.innerHTML = "";
+    const row = document.createElement("div");
+    row.className = "chat-message";
+    const name = document.createElement("b");
+    name.textContent = "HỆ THỐNG";
+    const body = document.createElement("span");
+    body.textContent = message;
+    row.append(name, body);
+    area.appendChild(row);
+    area.scrollTop = area.scrollHeight;
+  }
+
+  function updateLoanWarning() {
+    if (state.balance > 0) {
+      els.loanWarning.classList.remove("show");
+      els.loanWarning.textContent = "";
+      if (loanTimer) clearInterval(loanTimer);
+      loanTimer = null;
+      loanDeadline = 0;
+      return;
+    }
+    if (!loanDeadline) loanDeadline = Date.now() + 180000;
+    els.loanWarning.classList.add("show");
+    const remaining = Math.max(0, Math.ceil((loanDeadline - Date.now()) / 1000));
+    const mm = String(Math.floor(remaining / 60)).padStart(2, "0");
+    const ss = String(remaining % 60).padStart(2, "0");
+    if (remaining > 0) {
+      els.loanWarning.innerHTML = '<strong>Khoản vay credit ảo cần quản trị viên phê duyệt.</strong><br>Thời gian mô phỏng: ' + mm + ':' + ss + '. Không phát sinh khoản vay hoặc giao dịch thật.';
+    } else {
+      els.loanWarning.innerHTML = '<strong>Cảnh báo mô phỏng:</strong> ngưỡng theo dõi 10.000.000đ credit ảo. Không khóa IP, không chặn thiết bị và không yêu cầu liên hệ để mở khóa.';
+      if (loanTimer) clearInterval(loanTimer);
+      loanTimer = null;
+    }
+    if (!loanTimer && remaining > 0) loanTimer = setInterval(updateLoanWarning, 1000);
   }
 
   function escapeHtml(value) {
@@ -386,6 +462,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
       state.wins += 1;
       state.streak = (state.streak || 0) + 1;
       addTransaction("Thắng cược", bet * 2, "plus");
+      addSystemChat("We won, great, let’s go all in!");
       els.result.textContent = `CHÚC MỪNG — Bạn thắng ${money(bet)}!`;
     } else {
       state.losses += 1;
@@ -454,15 +531,25 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   });
 
 
-  // Nút cộng credit là thao tác nội bộ, không liên quan thanh toán thật.
-  $("#depositButton").addEventListener("click", () => {
-    state.balance += VIRTUAL_TOPUP;
-    addTransaction("Cộng credit ảo", VIRTUAL_TOPUP, "plus");
+  // Biểu mẫu cộng điểm ảo; không thu thập dữ liệu thanh toán.
+  $("#depositButton").addEventListener("click", () => els.depositDialog.showModal());
+  $("#closeDeposit").addEventListener("click", () => els.depositDialog.close());
+  $("#cancelDeposit").addEventListener("click", () => els.depositDialog.close());
+  document.querySelectorAll("[data-topup]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedTopup = Number(button.dataset.topup);
+      document.querySelectorAll("[data-topup]").forEach(item => item.classList.toggle("active", item === button));
+    });
+  });
+  $("#confirmDeposit").addEventListener("click", () => {
+    state.balance += selectedTopup;
+    addTransaction("Cộng credit ảo", selectedTopup, "plus");
     saveState();
     render();
+    els.depositDialog.close();
     const card = document.querySelector(".balance-card");
     card.classList.remove("bump"); void card.offsetWidth; card.classList.add("bump");
-    showToast("Đã cộng 100.000 ₫ credit ảo.");
+    showToast("Đã cộng " + money(selectedTopup) + " credit ảo.");
   });
 
   $("#allInButton").addEventListener("click", () => {
