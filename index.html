@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101923">
   <meta name="description" content="Trò chơi Tài Xỉu mô phỏng với số dư VND ảo, không cần đăng ký hoặc đăng nhập.">
-  <title>Tài Xỉu — Bàn chơi mô phỏng</title>
+  <title>REAL CAT DEPOSIT — Tài Xỉu</title>
   <style>
 :root{
   --bg:#101923;--bg-soft:#15212d;--panel:#192733;--panel-hi:#1d2e3b;
@@ -100,6 +100,22 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
 @media(max-width:760px){.app-shell{padding:0 16px}.topbar{height:70px}.hero{align-items:stretch;flex-direction:column;padding:38px 0 25px}.balance-card{min-width:0}.game-layout{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}.bottom-grid{grid-template-columns:1fr}.panel{padding:19px}.dice-stage{padding:28px 0 19px}.dice{width:65px;height:65px}.reset-panel{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
 @media(max-width:430px){.side-column{grid-template-columns:1fr}.demo-pill{font-size:8px;padding:7px 9px}.hero h1{font-size:40px}.choice-grid{gap:8px}.choice{padding:11px}.dice{width:59px;height:59px;padding:9px}.pip{width:9px;height:9px}.result-line{flex-wrap:wrap}.bet-title span{font-size:9px}}
 
+  
+.extra-actions{display:flex;gap:9px;margin:0 0 12px}
+.extra-actions .outline-button{flex:1}
+#allInButton{border-color:#b77d57;color:#f0c69b}
+.balance-card.bump{animation:balanceBump .48s ease}
+@keyframes balanceBump{0%,100%{transform:translateY(0)}35%{transform:translateY(-9px)}65%{transform:translateY(2px)}}
+.chat-panel{display:flex;flex-direction:column;min-height:220px}
+.chat-messages{height:150px;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:4px 0 10px}
+.chat-message{background:#22313b;border:1px solid #344653;border-radius:9px;padding:8px 10px;font-size:10px;overflow-wrap:anywhere}
+.chat-message b{color:var(--gold-light);margin-right:6px}
+.chat-form{display:flex;gap:7px}
+.chat-form input{min-width:0;flex:1;background:#121e27;border:1px solid #3a4c57;border-radius:8px;padding:10px;color:var(--text);outline:none;font-size:11px}
+.chat-form button{border:1px solid #8a7550;border-radius:8px;background:#d8b779;color:#18252c;padding:0 14px;font-size:10px;font-weight:800}
+.chat-note{font-size:9px;color:var(--subtle);margin:7px 0 0}
+@media(max-width:430px){.extra-actions{flex-direction:column}.stats-row{grid-template-columns:repeat(4,1fr)}}
+
   </style>
 </head>
 <body>
@@ -107,10 +123,10 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     <header class="topbar">
       <a class="brand" href="#" aria-label="Trang chủ">
         <span class="brand-mark">TX</span>
-        <span><b>AN LẠC</b><small>TAI XIU · BÀN CHƠI MÔ PHỎNG</small></span>
+        <span><b>REAL CAT DEPOSIT</b><small>TAI XIU · VIRTUAL CREDIT</small></span>
       </a>
       <div class="top-actions">
-        <span class="demo-pill"><i></i> VÍ ẢO · KHÔNG ĐĂNG NHẬP</span>
+        <span class="demo-pill"><i></i> CREDIT ẢO · KHÔNG GIAO DỊCH THẬT</span>
         <button class="icon-button" id="soundToggle" aria-label="Bật hoặc tắt âm thanh" title="Âm thanh">♫</button>
       </div>
     </header>
@@ -120,12 +136,12 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
         <div>
           <p class="eyebrow">TRÒ CHƠI XÚC XẮC · GIẢ LẬP</p>
           <h1>Một ván chơi.<br><span>Một chút hồi hộp.</span></h1>
-          <p class="hero-copy">Trải nghiệm Tài Xỉu bằng số dư VND mô phỏng. Mở trang và chơi ngay — không tài khoản, không đăng ký, không đăng nhập.</p>
+          <p class="hero-copy">Trải nghiệm Tài Xỉu với credit VND ảo. Không cần tài khoản; mọi lượt chơi và thao tác cộng credit đều chỉ diễn ra trong trình duyệt.</p>
         </div>
         <div class="balance-card">
-          <div class="balance-heading"><span>SỐ DƯ MÔ PHỎNG</span><span class="wallet-icon">₫</span></div>
+          <div class="balance-heading"><span>SỐ DƯ CREDIT ẢO</span><span class="wallet-icon">₫</span></div>
           <strong id="balance">1.000.000 ₫</strong>
-          <div class="balance-foot"><span class="status-dot"></span> Ví thử nghiệm</div>
+          <div class="balance-foot"><span class="status-dot"></span> Credit ảo trên thiết bị</div>
         </div>
       </section>
 
@@ -164,6 +180,10 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
               <button data-amount="100000">100K</button><button data-amount="500000">500K</button>
               <button data-amount="1000000">1M</button>
             </div>
+            <div class="extra-actions">
+              <button class="outline-button" id="depositButton">＋ Nhận credit ảo</button>
+              <button class="outline-button" id="allInButton">ALL IN · Cược toàn bộ</button>
+            </div>
             <button class="roll-button" id="rollButton" disabled><span>🎲</span> TUNG XÚC XẮC</button>
             <p class="fine-print">Mỗi lượt trừ số cược khỏi ví ảo. Thắng nhận lại 2 lần tiền cược (gồm tiền cược).</p>
           </div>
@@ -172,11 +192,20 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
         <aside class="side-column">
           <div class="panel stats-panel">
             <p class="eyebrow">THỐNG KÊ PHIÊN</p><h2>Lịch sử gần đây</h2>
-            <div class="stats-row"><div><small>Số lượt</small><b id="totalRounds">0</b></div><div><small>Thắng</small><b class="green" id="wins">0</b></div><div><small>Thua</small><b class="red" id="losses">0</b></div></div>
+            <div class="stats-row"><div><small>Số lượt</small><b id="totalRounds">0</b></div><div><small>Thắng</small><b class="green" id="wins">0</b></div><div><small>Thua</small><b class="red" id="losses">0</b></div><div><small>Chuỗi thắng</small><b class="green" id="streak">0</b></div></div>
             <div class="history-list" id="historyList"><p class="empty-state">Chưa có kết quả. Hãy chơi lượt đầu tiên!</p></div>
           </div>
+          <div class="panel chat-panel">
+            <div class="panel-title-row"><h2>Phòng chat</h2><span class="tiny-tag">LOCAL</span></div>
+            <div class="chat-messages" id="chatMessages" aria-live="polite"><p class="empty-state">Chào mừng đến REAL CAT. Hãy trò chuyện lịch sự.</p></div>
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" maxlength="160" placeholder="Nhập tin nhắn..." autocomplete="off" aria-label="Tin nhắn">
+              <button type="submit" aria-label="Gửi tin nhắn">Gửi</button>
+            </form>
+            <p class="chat-note">Chat chỉ lưu tạm trong phiên trình duyệt này.</p>
+          </div>
           <div class="panel activity-panel">
-            <div class="panel-title-row"><h2>Biến động ví ảo</h2><span class="tiny-tag">TRÊN THIẾT BỊ</span></div>
+            <div class="panel-title-row"><h2>Lịch sử credit ảo</h2><span class="tiny-tag">TRÊN THIẾT BỊ</span></div>
             <div id="transactionList"><p class="empty-state">Chưa phát sinh giao dịch.</p></div>
             <button class="text-button" id="showAllTransactions">Thông tin ví ảo</button>
           </div>
@@ -188,7 +217,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
         <div class="panel reset-panel"><div><b>Đặt lại ví mô phỏng?</b><p>Khôi phục số dư về 1.000.000 ₫ và xóa lịch sử trên thiết bị này.</p></div><button id="resetButton" class="outline-button">Đặt lại dữ liệu</button></div>
       </section>
     </main>
-    <footer><span>© 2026 AN LẠC · TÀI XỈU</span><span>Trò chơi mô phỏng · Số dư không có giá trị quy đổi</span></footer>
+    <footer><span>© 2026 REAL CAT DEPOSIT · TÀI XỈU</span><span>Credit chỉ dùng trong trò chơi · Không phải tiền thật</span></footer>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -200,6 +229,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   "use strict";
 
   const START_BALANCE = 1_000_000;
+  const VIRTUAL_TOPUP = 100_000;
   const MIN_BET = 1_000;
   const STORAGE_KEY = "taixiu-vnd-simulator-v1";
 
@@ -208,7 +238,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     balance: $("#balance"), amount: $("#betAmount"), roll: $("#rollButton"),
     result: $("#resultText"), sum: $("#diceSum"), round: $("#roundLabel"),
     history: $("#historyList"), transactions: $("#transactionList"),
-    rounds: $("#totalRounds"), wins: $("#wins"), losses: $("#losses"),
+    rounds: $("#totalRounds"), wins: $("#wins"), losses: $("#losses"), streak: $("#streak"),
     toast: $("#toast"), dialog: $("#infoDialog")
   };
 
@@ -219,7 +249,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
   let toastTimer;
 
   function freshState() {
-    return { balance: START_BALANCE, rounds: 0, wins: 0, losses: 0, history: [], transactions: [] };
+    return { balance: START_BALANCE, rounds: 0, wins: 0, losses: 0, streak: 0, history: [], transactions: [] };
   }
 
   function loadState() {
@@ -264,6 +294,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     els.rounds.textContent = state.rounds;
     els.wins.textContent = state.wins;
     els.losses.textContent = state.losses;
+    if (els.streak) els.streak.textContent = state.streak || 0;
 
     els.history.innerHTML = state.history.length ? state.history.map(item => `
       <div class="history-item">
@@ -353,10 +384,12 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     } else if (won) {
       state.balance += bet * 2;
       state.wins += 1;
+      state.streak = (state.streak || 0) + 1;
       addTransaction("Thắng cược", bet * 2, "plus");
       els.result.textContent = `CHÚC MỪNG — Bạn thắng ${money(bet)}!`;
     } else {
       state.losses += 1;
+      state.streak = 0;
       els.result.textContent = `Chưa may mắn — Bạn thua ${money(bet)}.`;
     }
 
@@ -368,6 +401,7 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     isRolling = false;
     saveState();
     render();
+    if (won) { const card = document.querySelector(".balance-card"); card.classList.remove("bump"); void card.offsetWidth; card.classList.add("bump"); }
     playTone(won ? 660 : 220);
   }
 
@@ -417,6 +451,44 @@ footer{display:flex;justify-content:space-between;gap:15px;color:#78878d;font-si
     event.currentTarget.textContent = soundEnabled ? "♫" : "♪";
     event.currentTarget.style.color = soundEnabled ? "#44d49a" : "";
     showToast(soundEnabled ? "Đã bật âm thanh." : "Đã tắt âm thanh.");
+  });
+
+
+  // Nút cộng credit là thao tác nội bộ, không liên quan thanh toán thật.
+  $("#depositButton").addEventListener("click", () => {
+    state.balance += VIRTUAL_TOPUP;
+    addTransaction("Cộng credit ảo", VIRTUAL_TOPUP, "plus");
+    saveState();
+    render();
+    const card = document.querySelector(".balance-card");
+    card.classList.remove("bump"); void card.offsetWidth; card.classList.add("bump");
+    showToast("Đã cộng 100.000 ₫ credit ảo.");
+  });
+
+  $("#allInButton").addEventListener("click", () => {
+    if (state.balance < MIN_BET) return showToast("Không đủ credit ảo để đặt cược.");
+    els.amount.value = String(state.balance);
+    updateRollButton();
+    showToast("Đã chọn toàn bộ số dư credit ảo. Hãy chọn Tài hoặc Xỉu.");
+  });
+
+  $("#chatForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const input = $("#chatInput");
+    const message = input.value.trim();
+    if (!message) return;
+    const row = document.createElement("div");
+    row.className = "chat-message";
+    const name = document.createElement("b");
+    name.textContent = "Bạn";
+    const body = document.createElement("span");
+    body.textContent = message;
+    row.append(name, body);
+    const area = $("#chatMessages");
+    if (area.querySelector(".empty-state")) area.innerHTML = "";
+    area.appendChild(row);
+    area.scrollTop = area.scrollHeight;
+    input.value = "";
   });
 
   render();
