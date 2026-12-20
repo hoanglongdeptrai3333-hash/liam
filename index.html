@@ -1,646 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LazyClub - Royal</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b5122a">
+<title>Đỏ Đen — Tài Xỉu Demo</title>
 <style>
-  /* ================= RESET ================= */
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-
-  /* ================= NỀN SANG TRỌNG ================= */
-  body{
-    background:
-      radial-gradient(circle at 20% 10%, #3b2f00 0%, transparent 40%),
-      radial-gradient(circle at 80% 90%, #1a1a4d 0%, transparent 45%),
-      linear-gradient(135deg,#0a0a1a,#151530,#0a0a1a);
-    min-height:100vh;color:#fff;padding:20px;display:flex;justify-content:center;
-    background-attachment:fixed;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;
-    background-image:
-      radial-gradient(2px 2px at 15% 25%, #ffd70066, transparent),
-      radial-gradient(1px 1px at 70% 15%, #ffffff55, transparent),
-      radial-gradient(1px 1px at 40% 80%, #ffd70044, transparent),
-      radial-gradient(2px 2px at 85% 65%, #ffffff44, transparent);
-  }
-
-  .app{
-    position:relative;width:100%;max-width:500px;
-    background:linear-gradient(160deg, rgba(255,215,0,.08), rgba(255,255,255,.02));
-    border-radius:24px;padding:24px;
-    border:1px solid rgba(255,215,0,.25);
-    box-shadow:
-      0 20px 60px rgba(0,0,0,.7),
-      inset 0 0 40px rgba(255,215,0,.04);
-    backdrop-filter:blur(14px);
-  }
-  .hide{display:none!important}
-
-  /* ================= TIÊU ĐỀ ================= */
-  h1{
-    text-align:center;font-size:30px;font-weight:900;letter-spacing:2px;
-    background:linear-gradient(180deg,#fff3b0,#ffd700,#b8860b);
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    text-shadow:0 0 30px rgba(255,215,0,.4);
-    margin-bottom:4px;
-  }
-  .sub{text-align:center;font-size:11px;letter-spacing:4px;color:#b8860b;margin-bottom:16px}
-
-  /* ================= INPUT / BUTTON ================= */
-  input,select{
-    padding:14px;margin:6px 0;width:100%;border-radius:12px;
-    border:1px solid rgba(255,215,0,.25);
-    background:rgba(0,0,0,.35);color:#fff;font-size:15px;outline:none;
-    transition:.2s;
-  }
-  input:focus,select:focus{border-color:#ffd700;box-shadow:0 0 12px rgba(255,215,0,.3)}
-  button{
-    padding:14px;margin:6px 0;width:100%;border-radius:12px;border:none;
-    font-size:15px;font-weight:800;cursor:pointer;letter-spacing:.5px;
-    transition:.2s;
-  }
-  button:active{transform:scale(.97)}
-
-  .btn-gold{
-    background:linear-gradient(135deg,#fff3b0,#ffd700,#b8860b);
-    color:#1a1300;box-shadow:0 4px 20px rgba(255,215,0,.35);
-  }
-  .btn-gold:hover{box-shadow:0 4px 28px rgba(255,215,0,.6)}
-  .btn-sec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,215,0,.2)}
-  .btn-green{
-    background:linear-gradient(135deg,#00ff88,#00b359);color:#002a15;
-    box-shadow:0 4px 20px rgba(0,255,136,.3);
-  }
-  .btn-tai{
-    background:linear-gradient(135deg,#ff4d4d,#ff8c00);color:#fff;
-    box-shadow:0 4px 20px rgba(255,77,77,.3);
-  }
-  .btn-xiu{
-    background:linear-gradient(135deg,#4d9fff,#6b4dff);color:#fff;
-    box-shadow:0 4px 20px rgba(77,159,255,.3);
-  }
-  .row{display:flex;gap:10px}.row button{flex:1}
-
-  /* ================= TOP BAR ================= */
-  .top{
-    display:flex;justify-content:space-between;align-items:center;
-    padding-bottom:12px;border-bottom:1px solid rgba(255,215,0,.15);
-  }
-  .logout{background:none;border:none;color:#ff4d4d;font-size:13px;cursor:pointer;width:auto;padding:4px 8px;margin:0}
-  .badge{
-    background:linear-gradient(135deg,#ffd700,#b8860b);color:#000;
-    font-size:10px;padding:2px 8px;border-radius:6px;font-weight:900;margin-left:8px;
-    box-shadow:0 0 12px rgba(255,215,0,.6);
-  }
-
-  /* ================= SỐ DƯ ================= */
-  .bal-box{text-align:center;padding:16px 0}
-  .bal-label{font-size:11px;letter-spacing:3px;color:#b8860b}
-  .bal{
-    font-size:32px;font-weight:900;
-    background:linear-gradient(180deg,#fff3b0,#ffd700,#b8860b);
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-    text-shadow:0 0 24px rgba(255,215,0,.4);
-  }
-
-  /* ================= BÀN TÀI XỈU ================= */
-  .box{
-    background:linear-gradient(160deg, rgba(255,215,0,.06), rgba(0,0,0,.4));
-    border:1px solid rgba(255,215,0,.2);border-radius:18px;padding:18px;margin:12px 0;
-    box-shadow:inset 0 0 24px rgba(255,215,0,.04);
-  }
-  .box-title{
-    text-align:center;font-size:12px;letter-spacing:3px;color:#ffd700;
-    margin-bottom:12px;font-weight:700;
-  }
-  .dice-row{display:flex;justify-content:center;gap:14px;margin:14px 0}
-
-  /* XÚC XẮC 3D */
-  .dice{
-    width:64px;height:64px;border-radius:14px;
-    background:linear-gradient(145deg,#ffffff,#d4d4d4);
-    color:#000;display:grid;grid-template-columns:repeat(3,1fr);
-    grid-template-rows:repeat(3,1fr);padding:8px;gap:2px;
-    box-shadow:
-      0 6px 18px rgba(0,0,0,.5),
-      inset 0 -4px 8px rgba(0,0,0,.15),
-      inset 0 4px 8px rgba(255,255,255,.7);
-    transition:.3s;
-  }
-  .dice span{display:flex;justify-content:center;align-items:center}
-  .dice .pip{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#444,#000)}
-  .dice.rolling{animation:shake .15s infinite}
-  @keyframes shake{
-    0%{transform:rotate(0) scale(1)}
-    25%{transform:rotate(15deg) scale(1.05)}
-    50%{transform:rotate(-15deg) scale(1)}
-    75%{transform:rotate(10deg) scale(1.05)}
-    100%{transform:rotate(0) scale(1)}
-  }
-
-  .res{text-align:center;font-weight:800;min-height:26px;font-size:15px;letter-spacing:.5px}
-  .win{color:#00ff88;text-shadow:0 0 12px rgba(0,255,136,.5)}
-  .lose{color:#ff4d4d;text-shadow:0 0 12px rgba(255,77,77,.5)}
-
-  /* ================= CẦU TÀI XỈU ================= */
-  .cau-box{background:rgba(0,0,0,.45);border-radius:14px;padding:12px;margin:12px 0;border:1px solid rgba(255,215,0,.15)}
-  .cau-title{font-size:11px;letter-spacing:2px;color:#ffd700;text-align:center;margin-bottom:8px}
-  .cau-history{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px;min-height:30px}
-  .cau-dot{width:28px;height:28px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-weight:900;font-size:13px;color:#fff}
-  .cau-tai{background:linear-gradient(135deg,#ff4d4d,#ff8c00);box-shadow:0 0 10px rgba(255,77,77,.5)}
-  .cau-xiu{background:linear-gradient(135deg,#4d9fff,#6b4dff);box-shadow:0 0 10px rgba(77,159,255,.5)}
-  .cau-analysis{text-align:center;font-size:13px;color:#ffd700;font-weight:700;min-height:20px}
-  .cau-pattern{text-align:center;font-size:11px;color:#aaa;margin-top:4px}
-
-  /* ================= LỊCH SỬ ================= */
-  .hist{max-height:160px;overflow-y:auto;font-size:12px;color:#ccc}
-  .hist-item{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between}
-  .hist-item:last-child{border-bottom:none}
-  .hist-win{color:#00ff88}.hist-lose{color:#ff4d4d}.hist-dep{color:#ffd700}
-
-  /* ================= TOAST THẮNG LỚN ================= */
-  .toast{
-    position:fixed;top:20px;left:50%;transform:translateX(-50%);
-    background:linear-gradient(135deg,#ffd700,#ff8c00);
-    color:#1a1300;padding:14px 28px;border-radius:14px;
-    font-size:14px;font-weight:900;opacity:0;transition:.3s;
-    pointer-events:none;z-index:999;box-shadow:0 0 30px rgba(255,215,0,.7);
-  }
-  .toast.show{opacity:1}
-  .big-win{
-    position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);
-    background:linear-gradient(135deg,#ffd700,#ff8c00,#ffd700);
-    color:#1a1300;padding:24px 40px;border-radius:20px;
-    font-size:22px;font-weight:900;text-align:center;
-    z-index:1000;box-shadow:0 0 60px rgba(255,215,0,.9);
-    transition:.4s;pointer-events:none;
-  }
-  .big-win.show{transform:translate(-50%,-50%) scale(1)}
-
-  /* ================= ADMIN ================= */
-  .admin-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,.05)}
-  .admin-row:last-child{border-bottom:none}
-  .admin-row button{width:auto;padding:3px 10px;font-size:11px;background:#ff4d4d;color:#fff;margin:0}
-
-  .err{color:#ff4d4d;font-size:12px;text-align:center;min-height:18px;margin:4px 0}
-  .tabs{display:flex;gap:6px}
-  .tabs button{flex:1;padding:10px;font-size:13px;background:rgba(255,255,255,.06);color:#aaa;border:1px solid transparent}
-  .tabs button.active{background:rgba(255,215,0,.15);color:#ffd700;border-color:#ffd700}
-
-  .note{font-size:11px;color:#b8860b;text-align:center;margin:4px 0}
+:root{--bg:#100d0e;--panel:#1c1618;--red:#e51d3b;--text:#fff7f8;--muted:#b9aeb1;--line:#3b292e;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#47121f 0,transparent 32rem),var(--bg);color:var(--text)}button,input,select{font:inherit}button{cursor:pointer}.topbar{height:66px;padding:0 max(16px,calc((100% - 950px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#130f10;position:sticky;top:0}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.1em}.logo{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#ff536b,#9d1028)}.brand small{display:block;color:#ff9aaa;font-size:9px;letter-spacing:.15em}.tag{font-size:10px;color:#ff9aaa;border:1px solid #79303e;border-radius:20px;padding:7px 10px}.container{width:min(950px,calc(100% - 28px));margin:22px auto}.hero{padding:28px;border:1px solid #642536;border-radius:20px;background:linear-gradient(110deg,#501522,#241317 70%,#1b1114);display:flex;align-items:center;justify-content:space-between}.kicker{font-size:10px;letter-spacing:.2em;color:#ff7188;font-weight:900;margin:0 0 8px}.hero h1{font-size:clamp(32px,7vw,52px);line-height:1;margin:0}.hero h1 span{color:#ff657c}.hero p:last-child{font-size:12px;color:#d2bfc3}.hero .dice-emoji{font-size:76px}.panel{background:linear-gradient(145deg,#21191c,#181315);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 38px #0003}.wallet{margin:16px 0;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#8f1027,#d91a39 70%,#a40d29);border:0}.muted{color:var(--muted);font-size:12px;line-height:1.55}.wallet .muted{color:#ffe0e5}.balance{font-size:30px;font-weight:900}.balance small{font-size:12px}.btn{border:0;border-radius:11px;padding:12px 15px;font-weight:800}.primary{background:linear-gradient(110deg,#f02b49,#b70d2a);color:white}.light{background:#fff;color:#a40d28}.outline{border:1px solid #a84658;background:transparent;color:#ff9aaa}.wide{width:100%}.head{display:flex;align-items:center;justify-content:space-between}.head h2{margin:0;font-size:21px}.round{font-size:10px;color:#ff9aaa;border:1px solid #79303e;padding:7px 9px;border-radius:20px}.dice-row{display:flex;justify-content:center;gap:12px;padding:22px 0 12px}.die{width:72px;height:72px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#eadde0);color:#a20e29;border-radius:16px;font-size:49px;box-shadow:0 8px 18px #0005}.rolling .die{animation:shake .12s infinite alternate}@keyframes shake{to{transform:translateY(-6px) rotate(8deg)}}.result{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;color:#ffd5dc;margin-bottom:18px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{padding:15px;border-radius:13px;border:1px solid #71303e;background:#2a171d;color:white;display:flex;flex-direction:column;gap:4px}.choice b{font-size:21px;letter-spacing:.12em}.choice small{color:#d7aab3}.choice.selected{border-color:#ff536e;background:linear-gradient(130deg,#8c142b,#431722);box-shadow:0 0 0 2px #f23b5733}.label{display:block;color:#e7cbd0;font-size:12px;font-weight:700;margin:17px 0 8px}.stake-row{display:flex;gap:7px;margin-bottom:14px}.stake-row input,select{min-width:0;width:100%;background:#100d0e;border:1px solid #55313a;border-radius:10px;padding:11px;color:white}.stake-row input{flex:1}.chip{border:1px solid #65313b;background:#2b1b20;color:#ffc0ca;border-radius:9px;padding:0 11px}.note{color:#9e8c91;font-size:10px;line-height:1.5}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.history{padding:0;list-style:none;max-height:180px;overflow:auto}.history li{padding:9px 0;border-bottom:1px solid #35272b;font-size:12px;display:flex;justify-content:space-between;gap:8px}.empty{color:#95858a;border:0!important}.win{color:#75dfa0}.loss{color:#ff8091}.bank{font-size:10px;color:#ff9aaa;border:1px solid #763040;padding:6px 9px;border-radius:8px}footer{text-align:center;color:#796b70;font-size:10px;padding:24px 0}.modal{border:1px solid #71303e;border-radius:18px;background:#1c1518;color:white;padding:0;width:min(410px,calc(100% - 28px))}.modal::backdrop{background:#050304cc;backdrop-filter:blur(4px)}.modal-box{padding:24px;position:relative}.close{position:absolute;right:14px;top:10px;background:none;border:0;color:#d9c2c7;font-size:26px}.transfer{display:grid;gap:5px;background:#110e0f;border:1px dashed #69404a;border-radius:11px;padding:13px;margin:14px 0}.transfer span{font-size:9px;color:#a9989d;letter-spacing:.12em}.transfer b{font-size:13px;margin-bottom:5px}.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:white;color:#7d1024;padding:12px 16px;border-radius:11px;font-weight:800;font-size:12px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:620px){.container{margin:14px auto}.hero{padding:22px}.hero .dice-emoji{font-size:58px}.hero h1{font-size:36px}.panel{padding:16px}.wallet{gap:8px}.balance{font-size:26px}.wallet .btn{font-size:11px;padding:10px}.die{width:64px;height:64px;font-size:43px}.columns{grid-template-columns:1fr}.stake-row{gap:5px}.chip{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-
-<div class="app">
-  <!-- ============ ĐĂNG NHẬP ============ -->
-  <div id="authScreen">
-    <h1>LAZYCLUB</h1>
-    <div class="sub">✦ ROYAL CASINO ✦</div>
-    <input id="u" placeholder="Tên đăng nhập" autocomplete="off">
-    <input id="p" type="password" placeholder="Mật khẩu">
-    <button class="btn-gold" onclick="doLogin()">ĐĂNG NHẬP</button>
-    <button class="btn-sec" onclick="doRegister()">ĐĂNG KÝ</button>
-    <div class="err" id="authErr"></div>
-  </div>
-
-  <!-- ============ MAIN ============ -->
-  <div id="mainScreen" class="hide">
-    <div class="top">
-      <div>Xin chào, <b id="who" style="color:#ffd700"></b><span id="badge" class="badge hide">ADMIN</span></div>
-      <button class="logout" onclick="doLogout()">Đăng xuất</button>
-    </div>
-
-    <div class="bal-box">
-      <div class="bal-label">SỐ DƯ</div>
-      <div class="bal" id="bal">0đ</div>
-    </div>
-
-    <!-- BÀN TÀI XỈU -->
-    <div class="box">
-      <div class="box-title">🎲 BÀN TÀI XỈU</div>
-      <div class="dice-row">
-        <div class="dice" id="d1"></div>
-        <div class="dice" id="d2"></div>
-        <div class="dice" id="d3"></div>
-      </div>
-      <div class="res" id="res">Chưa có kết quả</div>
-    </div>
-
-    <!-- ĐẶT CƯỢC -->
-    <div class="box">
-      <div class="box-title">💰 ĐẶT CƯỢC</div>
-      <input id="bet" type="number" value="10000" min="1000" placeholder="Số tiền cược">
-      <div class="row">
-        <button class="btn-tai" onclick="play('tai')">TÀI</button>
-        <button class="btn-xiu" onclick="play('xiu')">XỈU</button>
-      </div>
-    </div>
-
-    <!-- ĐỌC CẦU -->
-    <div class="cau-box">
-      <div class="cau-title">📊 ĐỌC CẦU TÀI XỈU</div>
-      <div class="cau-history" id="cauHistory"></div>
-      <div class="cau-analysis" id="cauAnalysis">Chưa có dữ liệu</div>
-      <div class="cau-pattern" id="cauPattern"></div>
-    </div>
-
-    <!-- NẠP TIỀN -->
-    <div class="box">
-      <div class="box-title">💳 NẠP TIỀN</div>
-      <div class="tabs">
-        <button id="tabCard" class="active" onclick="switchTab('card')">Nạp thẻ</button>
-        <button id="tabBank" onclick="switchTab('bank')">Chuyển khoản</button>
-      </div>
-
-      <!-- NẠP THẺ -->
-      <div id="formCard">
-        <select id="cardType">
-          <option value="viettel">Viettel</option>
-          <option value="mobifone">Mobifone</option>
-          <option value="vinaphone">Vinaphone</option>
-        </select>
-        <select id="cardAmt">
-          <option value="10000">10.000đ</option>
-          <option value="20000">20.000đ</option>
-          <option value="50000">50.000đ</option>
-          <option value="100000">100.000đ</option>
-          <option value="200000">200.000đ</option>
-          <option value="500000">500.000đ</option>
-        </select>
-        <input id="cardSeri" placeholder="Số seri (trên 10 ký tự)">
-        <input id="cardCode" placeholder="Mã thẻ (trên 10 ký tự)">
-        <div class="note">Yêu cầu: seri và mã thẻ phải trên 10 ký tự</div>
-        <button class="btn-green" onclick="napThe()">ĐÃ CẬP NHẬT TIỀN</button>
-      </div>
-
-      <!-- CHUYỂN KHOẢN -->
-      <div id="formBank" class="hide">
-        <select id="bankAmt">
-          <option value="10000">10.000đ</option>
-          <option value="50000">50.000đ</option>
-          <option value="100000">100.000đ</option>
-          <option value="500000">500.000đ</option>
-          <option value="1000000">1.000.000đ</option>
-          <option value="5000000">5.000.000đ</option>
-          <option value="10000000">10.000.000đ</option>
-        </select>
-        <input id="bankNote" placeholder="Nội dung chuyển khoản">
-        <div class="note">Nội dung phải chứa "admin dz" • Tối đa 10.000.000đ</div>
-        <button class="btn-green" onclick="napBank()">ĐÃ CHUYỂN KHOẢN</button>
-      </div>
-    </div>
-
-    <!-- LỊCH SỬ -->
-    <div class="box">
-      <div class="box-title">📜 LỊCH SỬ</div>
-      <div class="hist" id="hist">Chưa có giao dịch</div>
-    </div>
-
-    <!-- ADMIN -->
-    <div class="box hide" id="adminBox">
-      <div class="box-title">⚙️ QUẢN TRỊ</div>
-      <div id="adminList"></div>
-    </div>
-
-    <div class="err" id="mainErr"></div>
-  </div>
+<header class="topbar"><div class="brand"><span class="logo">TX</span><span>ĐỎ ĐEN <small>TAI XIU · DEMO XU ẢO</small></span></div><span class="tag">CHỈ CHƠI THỬ</span></header>
+<main class="container">
+<section class="hero"><div><p class="kicker">PHÒNG GIẢI TRÍ ẢO</p><h1>Thử vận may<br><span>cùng xúc xắc</span></h1><p>Không nạp tiền thật · Không rút tiền · Không đổi thưởng</p></div><div class="dice-emoji" aria-hidden="true">🎲</div></section>
+<section class="panel wallet"><div><p class="muted">SỐ DƯ XU ẢO</p><div class="balance"><span id="balance">10.000</span> <small>xu</small></div><p class="muted" id="welcome">Tài khoản khách · Dữ liệu trong phiên</p></div><button class="btn light" id="topupOpen">＋ Nhận xu demo</button></section>
+<section class="panel">
+<div class="head"><div><p class="kicker">VÁN MỚI</p><h2>Bàn Tài Xỉu</h2></div><span class="round" id="round">VÁN #001</span></div>
+<div class="dice-row" id="diceArea" aria-live="polite"><span class="die" id="d1">⚀</span><span class="die" id="d2">⚁</span><span class="die" id="d3">⚂</span></div>
+<div class="result"><strong id="result">Chọn cửa để bắt đầu</strong><span id="total">Tổng: —</span></div>
+<div class="choices"><button class="choice" data-choice="tai"><b>TÀI</b><small>11–17 điểm</small></button><button class="choice" data-choice="xiu"><b>XỈU</b><small>4–10 điểm</small></button></div>
+<label class="label" for="stake">Mức cược xu ảo</label><div class="stake-row"><input id="stake" type="number" min="100" step="100" value="500"><button class="chip" data-stake="500">500</button><button class="chip" data-stake="1000">1K</button><button class="chip" data-stake="5000">5K</button></div>
+<button class="btn primary wide" id="play">ĐẶT CƯỢC & LẮC XÚC XẮC</button>
+<p class="note">Luật demo: 3 xúc xắc sáu mặt. Tài = 11–17, Xỉu = 4–10. Bộ ba là kết quả đặc biệt và hoàn cược. Khi thắng, lợi nhuận ròng bằng mức cược.</p>
+</section>
+<div class="columns">
+<section class="panel"><div class="head"><div><p class="kicker">GIAO DỊCH GIẢ LẬP</p><h2>Nhận xu ảo</h2></div><span class="bank">DEMO</span></div><p class="muted">Màn hình minh họa phong cách ngân hàng. Không kết nối Techcombank hay ngân hàng nào, không tạo thanh toán thật.</p><button class="btn outline wide" id="topupOpen2">Mở màn hình nhận xu</button></section>
+<section class="panel"><div class="head"><div><p class="kicker">HOẠT ĐỘNG</p><h2>Lịch sử chơi</h2></div><button class="chip" id="clear">Xóa</button></div><ul class="history" id="history"><li class="empty">Chưa có lượt chơi.</li></ul></section>
 </div>
-
-<div class="toast" id="toast"></div>
-<div class="big-win" id="bigWin"></div>
-
+<footer>© 2026 Đỏ Đen Demo · Chỉ dùng xu ảo để học tập và giải trí.</footer>
+</main>
+<dialog class="modal" id="topupModal"><div class="modal-box"><button class="close" id="closeModal" aria-label="Đóng">×</button><p class="kicker">MÔ PHỎNG 100%</p><h2>Nhận xu ảo</h2><p class="muted">Không phải giao dịch ngân hàng. Không nhập số thẻ, tài khoản, OTP hoặc mật khẩu.</p><label class="label" for="package">Chọn gói xu</label><select id="package"><option value="1000">1.000 xu demo</option><option value="5000">5.000 xu demo</option><option value="10000">10.000 xu demo</option></select><div class="transfer"><span>PHƯƠNG THỨC</span><b>Giao dịch mô phỏng</b><span>MÃ THAM CHIẾU</span><b>DEMO-TX-000001</b></div><button class="btn primary wide" id="confirm">Xác nhận cộng xu demo</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-// ============================================================
-// LAZYCLUB - Logic client, lưu localStorage, có fallback RAM
-// ============================================================
-var ADMIN_USER = 'liamriu';
-var ADMIN_PASS = '231213';
-var BIG_WIN_THRESHOLD = 100000000; // 100 triệu
-
-// Fallback lưu RAM nếu localStorage bị chặn
-var storageOK = true;
-try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); } catch(e){ storageOK = false; }
-
-function loadJSON(k, d){ if(!storageOK) return d; try{ return JSON.parse(localStorage.getItem(k)||JSON.stringify(d)); }catch(e){ return d; } }
-function saveJSON(k, v){ if(!storageOK) return; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-
-var users = loadJSON('lazy_users', {});
-var hist  = loadJSON('lazy_hist', []);
-var cau   = loadJSON('lazy_cau', []); // lịch sử phiên: {sum, isTai}
-if (!users[ADMIN_USER]) users[ADMIN_USER] = { pass: ADMIN_PASS, bal: 0, admin: true };
-
-var cur = null;
-
-// ===== TIỆN ÍCH =====
-function showErr(id, msg){ document.getElementById(id).textContent = msg; }
-function toast(msg){
-  var t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(window.__tt); window.__tt = setTimeout(function(){ t.classList.remove('show'); }, 2500);
+(() => {
+"use strict";
+const $=id=>document.getElementById(id), faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+let balance=10000,round=1,choice=null,history=[];
+const fmt=n=>new Intl.NumberFormat("vi-VN").format(n);
+function notify(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2000)}
+function render(){
+ $("balance").textContent=fmt(balance);$("round").textContent="VÁN #"+String(round).padStart(3,"0");
+ $("history").replaceChildren();
+ if(!history.length){const li=document.createElement("li");li.className="empty";li.textContent="Chưa có lượt chơi."; $("history").append(li)}
+ history.slice(0,8).forEach(h=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("b");a.textContent=`Ván ${h.round} · ${h.choice.toUpperCase()} · ${h.total} điểm`;b.className=h.delta>=0?"win":"loss";b.textContent=(h.delta>=0?"+":"")+fmt(h.delta)+" xu";li.append(a,b);$("history").append(li)});
 }
-function bigWin(msg){
-  var b = document.getElementById('bigWin');
-  b.textContent = msg; b.classList.add('show');
-  setTimeout(function(){ b.classList.remove('show'); }, 3000);
-}
-function fmt(n){ return Number(n).toLocaleString('vi-VN') + 'đ'; }
-function save(){ saveJSON('lazy_users', users); saveJSON('lazy_hist', hist.slice(-50)); saveJSON('lazy_cau', cau.slice(-30)); }
-
-// ===== ĐĂNG KÝ =====
-function doRegister(){
-  var u = document.getElementById('u').value.trim();
-  var p = document.getElementById('p').value.trim();
-  if (!u || !p) return showErr('authErr','Nhập đủ tên và mật khẩu');
-  if (u.length < 3) return showErr('authErr','Tên phải từ 3 ký tự');
-  if (p.length < 4) return showErr('authErr','Mật khẩu phải từ 4 ký tự');
-  if (users[u]) return showErr('authErr','Tên đã tồn tại');
-  users[u] = { pass: p, bal: 0, admin: false };
-  save();
-  showErr('authErr','Đăng ký thành công! Bấm ĐĂNG NHẬP');
-}
-
-// ===== ĐĂNG NHẬP =====
-function doLogin(){
-  var u = document.getElementById('u').value.trim();
-  var p = document.getElementById('p').value.trim();
-  if (!u || !p) return showErr('authErr','Nhập đủ tên và mật khẩu');
-  if (!users[u]) return showErr('authErr','Tài khoản không tồn tại');
-  if (users[u].pass !== p) return showErr('authErr','Sai mật khẩu');
-  cur = u;
-  document.getElementById('authScreen').classList.add('hide');
-  document.getElementById('mainScreen').classList.remove('hide');
-  document.getElementById('who').textContent = u;
-  document.getElementById('badge').classList.toggle('hide', !users[u].admin);
-  document.getElementById('adminBox').classList.toggle('hide', !users[u].admin);
-  if (users[u].admin) renderAdmin();
-  updateBal();
-  renderHist();
-  renderCau();
-  // Khởi tạo xúc xắc mặc định
-  renderDice([1,1,1]);
-  showErr('mainErr','');
-}
-function doLogout(){
-  cur = null;
-  document.getElementById('authScreen').classList.remove('hide');
-  document.getElementById('mainScreen').classList.add('hide');
-  document.getElementById('p').value = '';
-}
-function updateBal(){
-  if (!cur) return;
-  document.getElementById('bal').textContent = fmt(users[cur].bal);
-}
-
-// ===== RENDER XÚC XẮC CÓ PIP =====
-// Mỗi mặt xúc xắc là grid 3x3, pip vẽ theo vị trí
-var PIPS = {
-  1:[[1,1]],
-  2:[[0,0],[2,2]],
-  3:[[0,0],[1,1],[2,2]],
-  4:[[0,0],[0,2],[2,0],[2,2]],
-  5:[[0,0],[0,2],[1,1],[2,0],[2,2]],
-  6:[[0,0],[0,2],[1,0],[1,2],[2,0],[2,2]]
-};
-function renderDice(vals){
-  ['d1','d2','d3'].forEach(function(id, i){
-    var el = document.getElementById(id);
-    el.innerHTML = '';
-    var v = vals[i];
-    var pips = PIPS[v] || [];
-    // Tạo 9 ô, ô nào có pip thì chèn chấm
-    for (var r=0; r<3; r++){
-      for (var c=0; c<3; c++){
-        var cell = document.createElement('span');
-        var hasPip = pips.some(function(p){ return p[0]===r && p[1]===c; });
-        if (hasPip){
-          var pip = document.createElement('div');
-          pip.className = 'pip';
-          cell.appendChild(pip);
-        }
-        el.appendChild(cell);
-      }
-    }
-  });
-}
-
-// ===== LỊCH SỬ =====
-function renderHist(){
-  var el = document.getElementById('hist');
-  if (hist.length === 0){ el.innerHTML = '<div style="text-align:center;color:#666">Chưa có giao dịch</div>'; return; }
-  el.innerHTML = hist.slice(-20).reverse().map(function(h){
-    var cls = h.amt > 0 ? 'hist-win' : (h.amt < 0 ? 'hist-lose' : 'hist-dep');
-    return '<div class="hist-item"><span>'+h.time+' - '+h.label+'</span><span class="'+cls+'">'+(h.amt>0?'+':'')+fmt(h.amt)+'</span></div>';
-  }).join('');
-}
-
-// ===== ĐỌC CẦU =====
-function renderCau(){
-  var el = document.getElementById('cauHistory');
-  var anaEl = document.getElementById('cauAnalysis');
-  var patEl = document.getElementById('cauPattern');
-
-  if (cau.length === 0){
-    el.innerHTML = '';
-    anaEl.textContent = 'Chưa có dữ liệu';
-    patEl.textContent = '';
-    return;
+document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{choice=btn.dataset.choice;document.querySelectorAll(".choice").forEach(x=>x.classList.toggle("selected",x===btn))}));
+document.querySelectorAll("[data-stake]").forEach(btn=>btn.addEventListener("click",()=>$("stake").value=btn.dataset.stake));
+$("play").addEventListener("click",()=>{
+ const stake=Number($("stake").value);
+ if(!choice)return notify("Hãy chọn Tài hoặc Xỉu.");
+ if(!Number.isSafeInteger(stake)||stake<100)return notify("Mức cược tối thiểu là 100 xu.");
+ if(stake>balance)return notify("Bạn không đủ xu ảo.");
+ balance-=stake;render();$("play").disabled=true;$("diceArea").classList.add("rolling");
+ let ticks=0;const timer=setInterval(()=>{
+  for(let i=1;i<=3;i++)$("d"+i).textContent=faces[Math.floor(Math.random()*6)];
+  if(++ticks>=10){clearInterval(timer);$("diceArea").classList.remove("rolling");
+   const dice=[1,2,3].map(()=>Math.floor(Math.random()*6)+1),sum=dice.reduce((a,b)=>a+b,0),triple=dice.every(n=>n===dice[0]),side=triple?"bộ ba":sum>=11?"tai":"xiu",won=!triple&&side===choice;
+   dice.forEach((n,i)=>$("d"+(i+1)).textContent=faces[n-1]);
+   const delta=won?stake:triple?0:-stake;
+   if(won)balance+=stake*2;else if(triple)balance+=stake;
+   $("result").textContent=triple?"Bộ ba — hoàn cược.":won?"Bạn thắng cửa "+side.toUpperCase()+"!":"Kết quả "+side.toUpperCase()+" — bạn thua.";
+   $("total").textContent="Tổng: "+sum;history.unshift({round,choice,total:sum,delta});round++;render();$("play").disabled=false;
+   notify(won?"Bạn thắng "+fmt(stake)+" xu ảo.":triple?"Hoàn lại cược.":"Bạn thua "+fmt(stake)+" xu ảo.");
   }
-
-  // Hiển thị 20 phiên gần nhất (cũ → mới)
-  var recent = cau.slice(-20);
-  el.innerHTML = recent.map(function(c){
-    return '<div class="cau-dot '+(c.isTai?'cau-tai':'cau-xiu')+'">'+(c.isTai?'T':'X')+'</div>';
-  }).join('');
-
-  // Phân tích cầu
-  var last = cau.slice(-10);
-  var taiCount = last.filter(function(c){ return c.isTai; }).length;
-  var xiuCount = last.length - taiCount;
-
-  // Đếm bệt (chuỗi giống nhau liên tiếp)
-  var streak = 1;
-  for (var i = cau.length-1; i > 0; i--){
-    if (cau[i].isTai === cau[i-1].isTai) streak++;
-    else break;
-  }
-  var lastSide = cau[cau.length-1].isTai ? 'TÀI' : 'XỈU';
-  var streakSide = lastSide;
-
-  // Phát hiện cầu 1-1
-  var alternating = true;
-  for (var j = cau.length-1; j > Math.max(0, cau.length-5); j--){
-    if (cau[j].isTai === cau[j-1].isTai){ alternating = false; break; }
-  }
-
-  var analysis = '';
-  var pattern = '';
-
-  if (streak >= 3){
-    analysis = '🔥 Cầu bệt ' + streakSide + ' (' + streak + ' phiên)';
-    pattern = 'Xu hướng: ' + streakSide + ' tiếp tục';
-  } else if (alternating){
-    analysis = '⚡ Cầu 1-1 (đảo liên tục)';
-    pattern = 'Xu hướng: ' + (lastSide === 'TÀI' ? 'XỈU' : 'TÀI') + ' phiên tới';
-  } else if (taiCount >= 7){
-    analysis = '📈 Cầu nghiêng TÀI (' + taiCount + '/10)';
-    pattern = 'Xu hướng: TÀI';
-  } else if (xiuCount >= 7){
-    analysis = '📉 Cầu nghiêng XỈU (' + xiuCount + '/10)';
-    pattern = 'Xu hướng: XỈU';
-  } else {
-    analysis = '⚖️ Cầu cân bằng (' + taiCount + 'T - ' + xiuCount + 'X)';
-    pattern = 'Xu hướng: Chưa rõ';
-  }
-
-  anaEl.textContent = analysis;
-  patEl.textContent = pattern;
-}
-
-// ===== CHƠI TÀI XỈU =====
-function play(choice){
-  if (!cur) return toast('Chưa đăng nhập');
-  var bet = parseInt(document.getElementById('bet').value);
-  if (!bet || bet < 1000) return toast('Cược tối thiểu 1.000đ');
-  var u = users[cur];
-  if (u.bal < bet) return toast('Số dư không đủ');
-
-  u.bal -= bet;
-  save();
-  updateBal();
-
-  // Hiệu ứng lắc xúc xắc
-  var els = ['d1','d2','d3'].map(function(id){ return document.getElementById(id); });
-  els.forEach(function(e){ e.classList.add('rolling'); });
-
-  var count = 0;
-  var iv = setInterval(function(){
-    renderDice([Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1]);
-    count++;
-    if (count >= 12){
-      clearInterval(iv);
-      els.forEach(function(e){ e.classList.remove('rolling'); });
-
-      var v = [Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1];
-      renderDice(v);
-      var sum = v[0]+v[1]+v[2];
-      var isTai = sum >= 11;
-      var win = (choice==='tai' && isTai) || (choice==='xiu' && !isTai);
-
-      // Lưu vào cầu
-      cau.push({ sum: sum, isTai: isTai });
-      save();
-
-      var r = document.getElementById('res');
-      var t = new Date().toLocaleTimeString('vi-VN');
-
-      if (win){
-        var winAmount = bet * 2;
-        u.bal += winAmount;
-        save();
-        updateBal();
-        r.textContent = sum + ' - ' + (isTai?'TÀI':'XỈU') + ' - THẮNG +' + fmt(bet);
-        r.className = 'res win';
-        hist.push({ time:t, label:'Tài xỉu ' + sum + ' (Thắng)', amt:bet });
-        // Thông báo thắng lớn nếu lãi > 100 triệu
-        if (bet >= BIG_WIN_THRESHOLD){
-          bigWin('🎉 THẮNG LỚN 🎉\n+' + fmt(bet));
-        }
-      } else {
-        r.textContent = sum + ' - ' + (isTai?'TÀI':'XỈU') + ' - THUA -' + fmt(bet);
-        r.className = 'res lose';
-        hist.push({ time:t, label:'Tài xỉu ' + sum + ' (Thua)', amt:-bet });
-      }
-      save();
-      renderHist();
-      renderCau();
-    }
-  }, 100);
-}
-
-// ===== TAB NẠP =====
-function switchTab(tab){
-  document.getElementById('tabCard').classList.toggle('active', tab==='card');
-  document.getElementById('tabBank').classList.toggle('active', tab==='bank');
-  document.getElementById('formCard').classList.toggle('hide', tab!=='card');
-  document.getElementById('formBank').classList.toggle('hide', tab!=='bank');
-}
-
-// ===== NẠP THẺ =====
-function napThe(){
-  if (!cur) return toast('Chưa đăng nhập');
-  var amt = parseInt(document.getElementById('cardAmt').value);
-  var seri = document.getElementById('cardSeri').value.trim();
-  var code = document.getElementById('cardCode').value.trim();
-
-  // Ràng buộc: seri và mã thẻ phải trên 10 ký tự
-  if (seri.length <= 10) return showErr('mainErr','Số seri phải trên 10 ký tự');
-  if (code.length <= 10) return showErr('mainErr','Mã thẻ phải trên 10 ký tự');
-
-  users[cur].bal += amt;
-  save();
-  updateBal();
-  var t = new Date().toLocaleTimeString('vi-VN');
-  hist.push({ time:t, label:'Nạp thẻ '+fmt(amt), amt:amt });
-  save();
-  renderHist();
-  document.getElementById('cardSeri').value = '';
-  document.getElementById('cardCode').value = '';
-  showErr('mainErr','');
-  toast('Nạp thành công ' + fmt(amt));
-}
-
-// ===== NẠP BANK =====
-function napBank(){
-  if (!cur) return toast('Chưa đăng nhập');
-  var amt = parseInt(document.getElementById('bankAmt').value);
-  var note = document.getElementById('bankNote').value.trim();
-
-  // Ràng buộc: tối đa 10 triệu
-  if (amt > 10000000) return showErr('mainErr','Số tiền chuyển khoản tối đa 10.000.000đ');
-  // Ràng buộc: nội dung phải chứa "admin dz"
-  if (note.toLowerCase().indexOf('admin dz') === -1) return showErr('mainErr','Nội dung phải chứa "admin dz"');
-
-  users[cur].bal += amt;
-  save();
-  updateBal();
-  var t = new Date().toLocaleTimeString('vi-VN');
-  hist.push({ time:t, label:'Chuyển khoản '+fmt(amt), amt:amt });
-  save();
-  renderHist();
-  document.getElementById('bankNote').value = '';
-  showErr('mainErr','');
-  toast('Nạp thành công ' + fmt(amt));
-}
-
-// ===== ADMIN =====
-function renderAdmin(){
-  var el = document.getElementById('adminList');
-  var names = Object.keys(users);
-  el.innerHTML = names.map(function(u){
-    return '<div class="admin-row"><span>'+u+' - '+fmt(users[u].bal)+'</span>'+
-           '<button onclick="resetBal(\''+u+'\')">Reset</button></div>';
-  }).join('');
-}
-function resetBal(u){
-  if (!cur || !users[cur].admin) return;
-  users[u].bal = 0;
-  save();
-  renderAdmin();
-  toast('Đã reset ' + u);
-}
-
-// ===== ENTER ĐĂNG NHẬP =====
-document.getElementById('p').addEventListener('keypress', function(e){
-  if (e.key === 'Enter') doLogin();
+ },85);
 });
-
-// ===== THÔNG BÁO NẾU localStorage BỊ CHẶN =====
-if (!storageOK){
-  document.getElementById('authErr').textContent = 'Trình duyệt chặn localStorage, dữ liệu sẽ mất khi tải lại.';
-}
+const open=()=>$("topupModal").showModal();
+$("topupOpen").addEventListener("click",open);$("topupOpen2").addEventListener("click",open);
+$("closeModal").addEventListener("click",()=>$("topupModal").close());
+$("confirm").addEventListener("click",()=>{const amount=Number($("package").value);balance+=amount;render();$("topupModal").close();notify("Đã cộng "+fmt(amount)+" xu demo.")});
+$("clear").addEventListener("click",()=>{history=[];render();notify("Đã xóa lịch sử.")});
+render();
+})();
 </script>
 </body>
 </html>
