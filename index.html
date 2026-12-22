@@ -1,60 +1,109 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Rubik CFOP — Học từ Beginner</title>
+<title>Rubik 3×3 — Học từ con số 0 đến CFOP</title>
 <style>
-:root{--bg:#0d1422;--panel:#172338;--panel2:#1d2d45;--line:#344b6b;--accent:#65d6c4;--gold:#ffd477;--text:#f4f7fb;--muted:#b8c7d9}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#203657,#0d1422 55%);color:var(--text);font:15px/1.55 system-ui,Arial,sans-serif}
-.wrap{max-width:1050px;margin:auto;padding:16px}.hero,.card{background:linear-gradient(145deg,#1b2b43,#121d2e);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
-.hero h1{font-size:clamp(27px,5vw,42px);margin:4px 0}.muted{color:var(--muted)}.pill{display:inline-block;background:#214b51;color:#9df3e5;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:#1b2a40;color:white;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-weight:750}.tab.active{background:#27615e;border-color:#65d6c4}
-.layout{display:grid;grid-template-columns:250px 1fr;gap:14px}.side{align-self:start;position:sticky;top:10px}.lesson{display:block;width:100%;text-align:left;margin:5px 0;background:#1b2a40;color:white;border:1px solid #344b6b;padding:10px;border-radius:10px}.lesson.active{border-color:var(--accent);background:#21424a}
-h2{margin:0 0 8px;color:var(--gold)}h3{margin:18px 0 6px;color:#9de8dd}p{margin:8px 0}.alg{display:block;background:#08111d;border:1px solid #3b536f;border-radius:10px;padding:11px;margin:8px 0;font:700 16px ui-monospace,monospace;letter-spacing:.04em;overflow-wrap:anywhere}.tip{border-left:3px solid var(--accent);padding:8px 12px;background:#17333a;border-radius:0 9px 9px 0;margin:10px 0}.warn{border-left:3px solid var(--gold);padding:8px 12px;background:#392f1b;border-radius:0 9px 9px 0;margin:10px 0}
-.diagram{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:12px 0}.cube{display:grid;grid-template-columns:repeat(3,34px);gap:3px;padding:7px;background:#080d15;border-radius:9px}.sticker{width:34px;height:34px;border-radius:5px;border:2px solid #111827;background:#d8dce3}.w{background:#f7f7f2}.y{background:#ffe04a}.g{background:#20b96a}.b{background:#2786e8}.r{background:#ee4545}.o{background:#ff9638}.cube.small{grid-template-columns:repeat(3,23px)}.cube.small .sticker{width:23px;height:23px}
-table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border:1px solid #3b506b;padding:8px;text-align:left}th{background:#213650}
-input[type=search]{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0d1726;color:white;margin:8px 0}
-button.copy{background:#315c60;color:white;border:0;border-radius:8px;padding:6px 10px;font-weight:700}
-.progress{height:8px;background:#0b1320;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--accent);width:0}
-.footer{text-align:center;color:#91a4ba;font-size:12px;padding:15px}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.side{position:static}.side-list{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.lesson{margin:0}.wrap{padding:10px}}
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#293a55;--text:#edf4ff;--muted:#a9bad2;--cyan:#56d7e8;--yellow:#ffd45c;--green:#69dfaa;--red:#ff7b87}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3651 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:38px 18px 26px;max-width:1100px;margin:auto} .eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;margin:10px 0 14px;letter-spacing:-.04em}h1 span{color:var(--cyan)}p{margin:.5rem 0;color:var(--muted)}
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.hero-copy{flex:1 1 330px}.hero-art{flex:0 1 250px;max-width:100%;margin:auto}
+main{max-width:1100px;margin:auto;padding:0 18px 60px}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}
+nav,.content,.mini{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:20px}
+nav{padding:14px;height:max-content;position:sticky;top:12px}nav strong{display:block;padding:8px 10px 12px}
+.navbtn{display:flex;width:100%;text-align:left;gap:10px;align-items:center;padding:10px;border:0;background:transparent;color:var(--muted);border-radius:12px;cursor:pointer;font:inherit;margin:2px 0}
+.navbtn:hover,.navbtn.active{background:#20344d;color:white}.num{width:27px;height:27px;border-radius:9px;background:#293d56;display:grid;place-items:center;font-size:.8rem;font-weight:800;flex:none}.navbtn.active .num{background:var(--cyan);color:#08202b}
+.content{padding:clamp(17px,3vw,30px);min-height:560px}.tag{display:inline-block;border:1px solid #34516a;background:#172d40;color:var(--cyan);padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:750}
+h2{font-size:clamp(1.55rem,4vw,2.2rem);line-height:1.2;margin:12px 0 8px}h3{margin:22px 0 8px;font-size:1.12rem}.lead{font-size:1.04rem}
+.diagram{background:#0c1726;border:1px solid #2b405a;border-radius:17px;padding:12px;margin:18px 0;display:grid;place-items:center;min-height:210px}
+.diagram svg{width:min(100%,470px);height:auto;max-height:290px}
+.callout{border-left:3px solid var(--yellow);background:#292718;padding:12px 14px;border-radius:0 12px 12px 0;color:#f7e8b6;margin:14px 0}
+.tip{border-left:3px solid var(--green);background:#142b29;padding:12px 14px;border-radius:0 12px 12px 0;color:#c8f5df;margin:14px 0}
+.alg{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#08111e;border:1px solid #30445e;border-radius:13px;padding:12px 14px;margin:9px 0;flex-wrap:wrap}
+.alg code{font-size:clamp(1rem,3vw,1.25rem);font-weight:800;letter-spacing:.04em;color:var(--yellow);white-space:normal}
+button{font:inherit}.copy,.primary,.secondary{border:0;border-radius:10px;padding:9px 13px;cursor:pointer;font-weight:750}.copy{background:#20354e;color:#dceeff}.primary{background:var(--cyan);color:#08202b}.secondary{background:#26374e;color:#e7f0ff}
+.controls{display:flex;justify-content:space-between;gap:10px;margin-top:25px}.controls button:disabled{opacity:.35;cursor:not-allowed}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pill{background:#1c2d44;border:1px solid #334b67;border-radius:10px;padding:7px 10px;color:#d8e8fa;font-size:.9rem}
+.progress{height:7px;background:#24334a;border-radius:20px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0%;transition:width .25s}
+.check{display:flex;gap:10px;align-items:flex-start;background:#17283d;border-radius:12px;padding:11px;margin:8px 0;color:#dce8f6}.check input{margin-top:5px;accent-color:#56d7e8;transform:scale(1.15)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:left}th{color:var(--cyan)}
+footer{max-width:1100px;margin:0 auto;padding:0 18px 35px;color:#8094af;font-size:.85rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;overflow-x:auto;gap:5px;padding:9px}nav strong{display:none}.navbtn{min-width:max-content;width:auto;padding:8px}.navbtn .label{display:none}.content{min-height:unset}.hero-art{flex-basis:170px}}
 </style>
 </head>
-<body><main class="wrap">
-<section class="hero">
- <span class="pill">GIÁO TRÌNH OFFLINE · 3×3×3</span>
- <h1>Học Rubik CFOP từ Beginner</h1>
- <p class="muted">Lộ trình Cross → F2L → OLL → PLL, giải thích ký hiệu, hướng dẫn từng bước và thuật toán nền tảng. Dùng được offline trên điện thoại.</p>
- <div class="progress"><span id="bar"></span></div><small class="muted" id="progressText">0/8 bài đã đánh dấu hoàn thành</small>
-</section>
-<nav>
- <button class="tab active" data-mode="learn">Bài học</button>
- <button class="tab" data-mode="notation">Ký hiệu</button>
- <button class="tab" data-mode="practice">Luyện tập</button>
-</nav>
-<div class="layout">
-<aside class="card side"><h3 style="margin-top:0">Mục lục</h3><div class="side-list" id="lessonList"></div></aside>
-<section class="card" id="content" aria-live="polite"></section>
-</div>
-<div class="footer">Tài liệu tự học CFOP · Hãy giải chậm, đúng trước rồi mới tăng tốc.</div>
-</main>
+<body>
+<header><div class="eyebrow">Rubik 3×3 · Giáo trình tương tác</div>
+<div class="hero"><div class="hero-copy"><h1>Từ con số 0<br>đến <span>CFOP</span></h1>
+<p>Học chậm, hiểu từng bước. Bắt đầu bằng phương pháp giải từng tầng, sau đó chuyển sang Cross, F2L, OLL và PLL.</p>
+<div class="pills"><span class="pill">✓ Có hình minh họa</span><span class="pill">✓ Công thức dễ sao chép</span><span class="pill">✓ Dùng được offline</span></div>
+</div><div class="hero-art" id="heroCube"></div></div></header>
+<main><div class="layout">
+<nav><strong>LỘ TRÌNH HỌC</strong><div id="nav"></div></nav>
+<section class="content">
+<div class="tag" id="stage">BẮT ĐẦU</div><div class="progress"><div class="bar" id="bar"></div></div>
+<div id="lesson"></div>
+<div class="controls"><button class="secondary" id="prev">← Bài trước</button><button class="primary" id="next">Bài tiếp theo →</button></div>
+</section></div></main>
+<footer>Ghi nhớ: R, L, U, D, F, B là các mặt phải, trái, trên, dưới, trước, sau. Dấu ’ nghĩa là xoay ngược chiều kim đồng hồ khi nhìn thẳng vào mặt đang xoay; số 2 nghĩa là xoay 180°.</footer>
 <script>
 const lessons=[
-{title:"0. Tổng quan CFOP",body:`<h2>CFOP là gì?</h2><p>CFOP là phương pháp giải Rubik 3×3 phổ biến, gồm bốn giai đoạn. Bạn giải mặt trắng ở dưới và mặt vàng ở trên sau khi hoàn thành Cross.</p><table><tr><th>Giai đoạn</th><th>Mục tiêu</th></tr><tr><td><b>Cross</b></td><td>Tạo dấu cộng trắng, cạnh khớp màu tâm bên.</td></tr><tr><td><b>F2L</b></td><td>Ghép 4 cặp góc + cạnh để hoàn thành hai tầng đầu.</td></tr><tr><td><b>OLL</b></td><td>Định hướng toàn bộ mặt vàng.</td></tr><tr><td><b>PLL</b></td><td>Hoán vị các mảnh tầng cuối để hoàn tất khối.</td></tr></table><div class="tip">Beginner CFOP thường học Cross + F2L trực quan + 2-look OLL + 2-look PLL trước. Sau đó mới học full OLL (57 trường hợp) và full PLL (21 trường hợp).</div><button class="done" onclick="mark(0)">✓ Đánh dấu hoàn thành</button>`},
-{title:"1. Ký hiệu xoay",body:`<h2>Ký hiệu chuẩn</h2><p>Mỗi chữ là xoay một mặt 90° theo chiều kim đồng hồ khi nhìn thẳng vào mặt đó. Dấu nháy (') là ngược chiều kim đồng hồ; số 2 là xoay 180°.</p><table><tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr><tr><td>R / R' / R2</td><td>Mặt phải</td></tr><tr><td>L / L' / L2</td><td>Mặt trái</td></tr><tr><td>U / U' / U2</td><td>Mặt trên</td></tr><tr><td>D / D' / D2</td><td>Mặt dưới</td></tr><tr><td>F / F' / F2</td><td>Mặt trước</td></tr><tr><td>B / B' / B2</td><td>Mặt sau</td></tr><tr><td>x, y, z</td><td>Xoay cả khối theo trục R, U, F</td></tr></table><div class="tip">Giữ khối cố định: U là mặt trên, F là mặt đang nhìn, R là mặt bên phải. Đừng đổi hướng nhìn giữa một thuật toán.</div><button class="done" onclick="mark(1)">✓ Đánh dấu hoàn thành</button>`},
-{title:"2. Cross — dấu cộng",body:`<h2>Bước 1: Cross trắng</h2><p>Mục tiêu là đặt 4 viên cạnh có màu trắng quanh tâm trắng. Màu còn lại của mỗi cạnh phải trùng với tâm bên tương ứng.</p><div class="diagram"><div><div class="cube"><i class="sticker w"></i><i class="sticker w"></i><i class="sticker w"></i><i class="sticker w"></i><i class="sticker w"></i><i class="sticker w"></i><i class="sticker w"></i><i class="sticker w"></i><i class="sticker w"></i></div><small class="muted">Mặt trắng hoàn chỉnh</small></div><div><div class="cube"><i class="sticker"></i><i class="sticker w"></i><i class="sticker"></i><i class="sticker w"></i><i class="sticker w"></i><i class="sticker w"></i><i class="sticker"></i><i class="sticker w"></i><i class="sticker"></i></div><small class="muted">Dấu cộng (minh họa)</small></div></div><ol><li>Tìm một viên cạnh có màu trắng.</li><li>Đưa viên cạnh lên tầng trên nếu cần.</li><li>Xoay U để màu bên cạnh trùng màu tâm.</li><li>Dùng mặt tương ứng (F, R, L hoặc B) để đưa cạnh xuống đúng vị trí.</li><li>Lặp lại đủ 4 cạnh; kiểm tra cả màu bên.</li></ol><div class="warn">Cross không chỉ là dấu cộng trắng: bốn cạnh phải khớp với bốn tâm bên. Tập giải Cross dưới 8 bước, sau đó tập làm ở mặt D.</div><button class="done" onclick="mark(2)">✓ Đánh dấu hoàn thành</button>`},
-{title:"3. F2L — ghép cặp",body:`<h2>Bước 2: First Two Layers</h2><p>F2L ghép một góc trắng với cạnh tầng giữa có cùng hai màu bên, rồi đưa cả cặp vào đúng khe.</p><div class="diagram"><div class="cube small">${'<i class="sticker w"></i>'.repeat(9)}</div><div><b>Ý tưởng:</b><p class="muted">Tìm góc + cạnh cùng bộ màu → ghép thành cặp ở tầng trên → chèn vào khe.</p></div></div><h3>Quy trình trực quan</h3><ol><li>Giữ mặt trắng dưới, vàng trên.</li><li>Tìm góc tầng trên có màu trắng và xác định khe của nó bằng hai màu còn lại.</li><li>Tìm cạnh tầng trên có đúng hai màu đó.</li><li>Đưa góc và cạnh về gần nhau bằng U, R, L, F để ghép thành cặp.</li><li>Mở khe, đưa cặp vào, rồi đóng khe.</li></ol><div class="alg">R U R' · U' F' U F</div><p class="muted">Đây là ví dụ một chuỗi thao tác thường gặp để đưa/ghép mảnh; không phải công thức duy nhất cho mọi trường hợp F2L. F2L chuẩn có 41 trường hợp cơ bản và nên học bằng nhận diện vị trí.</p><div class="tip">Mẹo beginner: giải từng góc trắng như phương pháp tầng-tầng trước, sau đó học cách ghép cạnh tương ứng để giảm số bước.</div><button class="done" onclick="mark(3)">✓ Đánh dấu hoàn thành</button>`},
-{title:"4. 2-look OLL — làm mặt vàng",body:`<h2>Bước 3: OLL hai lượt</h2><p>OLL định hướng 4 góc rồi 4 cạnh để mặt trên thành màu vàng. Với beginner, dùng 2-look OLL gồm 2 bước.</p><h3>4A. Định hướng góc (Sune)</h3><p>Giữ vàng trên. Thuật toán Sune:</p><div class="alg">R U R' U R U2 R'</div><button class="copy" data-copy="R U R' U R U2 R'">Sao chép Sune</button><p>Trường hợp ngược (Anti-Sune):</p><div class="alg">R U2 R' U' R U' R'</div><button class="copy" data-copy="R U2 R' U' R U' R'">Sao chép Anti-Sune</button><h3>4B. Định hướng cạnh</h3><p>Đường thẳng: đặt đường vàng nằm ngang rồi dùng:</p><div class="alg">F R U R' U' F'</div><p>Dạng chữ L: đặt hai cạnh vàng ở phía sau và trái (nhìn từ trên), dùng cùng công thức; có thể cần xoay U để đúng hướng.</p><div class="alg">F R U R' U' F'</div><p>Dạng chấm: thực hiện công thức, nhận dạng hình mới rồi làm tiếp.</p><div class="warn">Đây là bộ 2-look OLL nhập môn, không phải full OLL 57 công thức. Đừng học thuộc mù: luôn nhận dạng hình trên mặt U trước.</div><button class="done" onclick="mark(4)">✓ Đánh dấu hoàn thành</button>`},
-{title:"5. 2-look PLL — hoán vị",body:`<h2>Bước 4: PLL hai lượt</h2><p>Sau OLL, mặt vàng đã hoàn chỉnh nhưng các góc/cạnh có thể chưa đúng vị trí. 2-look PLL giải góc trước, cạnh sau.</p><h3>5A. Hoán vị góc</h3><p>Đổi chỗ ba góc theo vòng (T-perm):</p><div class="alg">R U R' U' R' F R2 U' R' U' R U R' F'</div><button class="copy" data-copy="R U R' U' R' F R2 U' R' U' R U R' F'">Sao chép T-perm</button><h3>5B. Hoán vị cạnh</h3><p>Ua-perm:</p><div class="alg">R U' R U R U R U' R' U' R2</div><button class="copy" data-copy="R U' R U R U R U' R' U' R2">Sao chép Ua</button><p>Ub-perm:</p><div class="alg">R2 U R U R' U' R' U' R' U R'</div><button class="copy" data-copy="R2 U R U R' U' R' U' R' U R'">Sao chép Ub</button><p>H-perm (đổi cặp cạnh đối diện):</p><div class="alg">M2 U M2 U2 M2 U M2</div><p>Z-perm:</p><div class="alg">M' U M2 U M2 U M' U2 M2</div><div class="tip">M là lớp giữa xoay cùng chiều L. Với PLL, căn chỉnh U để nhận dạng vị trí trước khi áp dụng công thức.</div><div class="warn">2-look PLL chỉ dùng một nhóm công thức nền tảng để học. Full PLL có 21 trường hợp; các trường hợp góc còn lại như Aa, Ab, E và cạnh còn lại như Ja/Jb, T, F, R, V, Y, G cần học thêm.</div><button class="done" onclick="mark(5)">✓ Đánh dấu hoàn thành</button>`},
-{title:"6. Luyện tập & tiến bộ",body:`<h2>Lộ trình luyện 14 ngày</h2><table><tr><th>Ngày</th><th>Nội dung</th><th>Mục tiêu</th></tr><tr><td>1–2</td><td>Ký hiệu + Cross</td><td>Cross dưới 30 giây</td></tr><tr><td>3–5</td><td>F2L trực quan</td><td>Hoàn thành 4 cặp không cần công thức</td></tr><tr><td>6–8</td><td>2-look OLL</td><td>Nhận dạng và làm đúng</td></tr><tr><td>9–11</td><td>2-look PLL</td><td>Nhớ các hoán vị cơ bản</td></tr><tr><td>12–14</td><td>Ghép toàn bộ CFOP</td><td>Giải ổn định, ít dừng</td></tr></table><div class="tip">Ưu tiên giải đúng và mượt. Ghi lại 5 lần solve, lấy trung bình; chỉ tăng tốc khi không còn phải dừng để nhớ công thức.</div><h3>Checklist</h3><p>Hoàn thành các bài bên trái để theo dõi tiến độ. Tiến độ được lưu trong trình duyệt trên thiết bị.</p><button class="done" onclick="mark(6)">✓ Đánh dấu hoàn thành</button>`},
-{title:"7. Bước tiếp theo: Full CFOP",body:`<h2>Từ beginner lên full CFOP</h2><p>Sau khi làm chủ 2-look, mở rộng theo thứ tự:</p><ul><li><b>Full PLL:</b> học đủ 21 hoán vị. Thường học nhóm Ua/Ub, H/Z, T/J/F/R, A/E, V/Y và G-perms.</li><li><b>Full OLL:</b> học đủ 57 trường hợp, chia nhóm theo hình cạnh và góc để dễ nhớ.</li><li><b>F2L nâng cao:</b> học đủ 41 case cơ bản, lookahead, rotationless solutions và keyhole.</li><li><b>Cross nâng cao:</b> lập kế hoạch cả Cross trong inspection và luyện fingertricks.</li></ul><div class="warn">Trang này là giáo trình nhập môn có Cross, F2L trực quan, 2-look OLL và 2-look PLL; chưa liệt kê toàn bộ 57 OLL + 21 PLL + 41 F2L algorithm. Cần bổ sung bảng full algorithm riêng để thành thư viện CFOP nâng cao.</div><button class="done" onclick="mark(7)">✓ Đánh dấu hoàn thành</button>`}
+{title:"Làm quen với Rubik và ký hiệu",group:"NỀN TẢNG",desc:"Trước khi xoay, hãy hiểu các mảnh và cách đọc công thức. Đây là chìa khóa để không bị rối.",diagram:"parts",sections:[["Ba loại mảnh","Tâm: 1 màu, luôn cố định tương đối với nhau. Cạnh: 2 màu. Góc: 3 màu."],["Cách cầm khối","Giữ mặt trắng ở dưới và mặt vàng ở trên khi đã làm xong dấu cộng trắng. Khi học công thức, giữ nguyên hướng cầm trừ khi bài yêu cầu đổi."],["Ký hiệu cơ bản","R = phải · L = trái · U = trên · D = dưới · F = trước · B = sau. Dấu ’ là ngược chiều; 2 là xoay nửa vòng."]],tip:"Ví dụ R U R’ U’: xoay mặt phải, xoay mặt trên, trả mặt phải ngược lại, rồi trả mặt trên ngược lại."},
+{title:"Bước 1 — Tạo dấu cộng trắng",group:"GIẢI TỪNG TẦNG",desc:"Mục tiêu: mặt dưới có dấu cộng trắng và màu cạnh bên trùng với màu tâm ở mỗi mặt bên.",diagram:"cross",sections:[["Tìm 4 viên cạnh trắng","Mỗi viên cạnh có 2 màu. Tìm đủ 4 viên có màu trắng; chưa cần quan tâm các góc."],["Ghép màu cạnh với tâm","Đưa viên cạnh trắng-đỏ về giữa tâm trắng và tâm đỏ. Làm tương tự với trắng-xanh, trắng-cam, trắng-vàng."],["Đưa cạnh xuống mặt trắng","Cách dễ cho người mới: đưa viên cạnh lên tầng trên, xoay U để màu bên khớp tâm, rồi xoay mặt bên 180° để đưa cạnh xuống mặt trắng. Lặp lại cho 4 cạnh."]],tip:"Đừng chỉ nhìn thấy dấu cộng trắng là dừng. Bốn màu cạnh ở bên hông cũng phải khớp tâm."},
+{title:"Bước 2 — Hoàn thành 4 góc trắng",group:"GIẢI TỪNG TẦNG",desc:"Giữ dấu cộng trắng ở dưới. Đưa từng góc trắng về đúng khe giữa ba tâm cùng màu.",diagram:"corners",sections:[["Tìm góc đúng","Ví dụ góc trắng-đỏ-xanh phải nằm giữa ba tâm trắng, đỏ và xanh."],["Đặt góc phía trên khe đích","Xoay U để góc cần giải nằm ngay phía trên vị trí nó phải vào, ở góc trước-phải-trên."],["Dùng công thức","Lặp R U R’ U’ cho đến khi góc xuống đúng vị trí và đúng hướng. Nếu góc trắng đang nằm dưới nhưng sai chỗ, dùng công thức để đưa nó lên rồi đặt lại."]],algorithms:[["Đưa góc vào / xoay góc","R U R’ U’"]],tip:"Sau mỗi góc, chỉ xoay U để đưa góc tiếp theo tới vị trí thao tác. Không xoay cả khối tùy tiện."},
+{title:"Bước 3 — Giải tầng 2",group:"GIẢI TỪNG TẦNG",desc:"Tầng trắng đã hoàn thành và luôn giữ ở dưới. Bây giờ đưa 4 viên cạnh không có màu vàng vào tầng giữa.",diagram:"middle",sections:[["Chọn viên cạnh","Tìm trên tầng trên một viên cạnh không có màu vàng. Xoay U để màu ở mặt trước trùng với tâm trước."],["Xác định trái hay phải","Nhìn màu còn lại của viên cạnh: nếu màu đó thuộc tâm bên phải, dùng công thức phải; nếu thuộc tâm bên trái, dùng công thức trái."],["Nếu không có cạnh phù hợp ở trên","Có thể một cạnh đang nằm sai trong tầng giữa. Dùng một trong hai công thức để đẩy cạnh sai lên, sau đó đưa đúng cạnh vào."]],algorithms:[["Đưa cạnh sang phải","U R U’ R’ U’ F’ U F"],["Đưa cạnh sang trái","U’ L’ U L U F U’ F’"]],tip:"Viên cạnh tầng 2 không có màu vàng. Nếu cạnh có màu vàng, để dành cho tầng cuối."},
+{title:"Bước 4 — Tạo dấu cộng vàng",group:"GIẢI TỪNG TẦNG",desc:"Giữ vàng ở trên, trắng ở dưới. Mục tiêu của bước này chỉ là dấu cộng vàng; chưa cần các góc vàng.",diagram:"yellowcross",sections:[["Nhận dạng hình","Có thể bạn thấy chấm vàng, hình chữ L, đường thẳng hoặc dấu cộng."],["Đặt đúng hướng trước khi làm","Nếu là chữ L, đặt hai cạnh vàng ở phía sau và bên trái. Nếu là đường thẳng, đặt đường thẳng nằm ngang."],["Thực hiện công thức","Làm F R U R’ U’ F’. Quan sát hình mới và lặp lại với cách đặt phù hợp cho đến khi có dấu cộng."]],algorithms:[["Tạo dấu cộng vàng","F R U R’ U’ F’"]],tip:"Ở bước này chỉ cần 4 cạnh vàng hướng lên. Các góc vàng có thể vẫn chưa đúng."},
+{title:"Bước 5 — Làm vàng toàn bộ mặt trên",group:"GIẢI TỪNG TẦNG",desc:"Mục tiêu: cả 9 ô trên mặt trên đều màu vàng. Các mảnh có thể chưa đúng vị trí bên hông.",diagram:"yellowface",sections:[["Tìm góc vàng chưa hướng lên","Nhìn mặt trên và chọn góc chưa có vàng hướng lên. Giữ góc đó ở vị trí trước-phải-trên."],["Dùng Sune","Thực hiện R U R’ U R U2 R’. Có thể cần xoay U để đưa góc cần xử lý vào vị trí thao tác."],["Kiểm tra sau mỗi lần","Lặp và điều chỉnh U khi cần. Đừng đổi hướng cầm giữa chừng; giữ vàng ở trên."]],algorithms:[["Sune","R U R’ U R U2 R’"],["Anti-Sune (trường hợp thay thế)","R U2 R’ U’ R U’ R’"]],tip:"Đây là bước định hướng góc. Nếu thấy các cạnh bên chưa cùng màu, bình thường — chúng được xử lý ở bước cuối."},
+{title:"Bước 6 — Đưa 4 góc tầng cuối về đúng chỗ",group:"GIẢI TỪNG TẦNG",desc:"Mặt vàng đã hoàn chỉnh. Bây giờ đặt mỗi góc vào đúng vị trí theo bộ ba màu, chưa cần đổi hướng vàng.",diagram:"cornerperm",sections:[["Nhận biết góc đúng vị trí","Một góc đúng vị trí khi ba màu của nó nằm giữa đúng ba tâm tương ứng, dù các mặt bên có thể chưa thẳng hàng hoàn toàn."],["Tìm cặp góc cần đổi","Xoay U để tìm góc đã đúng. Đặt góc đúng ở vị trí trước-phải nếu công thức phù hợp; nếu chưa có góc đúng, làm công thức một lần rồi kiểm tra lại."],["Hoán vị góc","Dùng công thức dưới đây, kiểm tra lại các góc. Có thể cần xoay U để căn chỉnh trước hoặc sau."]],algorithms:[["Chu trình góc (cần giữ nguyên hướng cầm)","U R U’ L’ U R’ U’ L"]],tip:"Nếu sau một lần làm chưa đúng, đừng xoay cả khối. Kiểm tra lại vị trí góc và căn U."},
+{title:"Bước 7 — Hoán vị cạnh, hoàn thành Rubik",group:"GIẢI TỪNG TẦNG",desc:"Cuối cùng, đưa bốn viên cạnh tầng trên về đúng mặt bên. Khi cạnh đã khớp tâm, khối Rubik hoàn thành.",diagram:"edgeperm",sections:[["Tìm một mặt đã khớp cạnh","Xoay U để tìm cạnh tầng trên có màu bên trùng với tâm mặt đó. Đặt mặt đã khớp ở phía sau nếu dùng Ua/Ub."],["Chọn chiều chu trình","Ua và Ub là hai công thức hoán vị ba cạnh theo hai chiều ngược nhau. Nếu công thức chạy sai chiều, dùng công thức còn lại."],["Căn chỉnh lần cuối","Sau công thức, xoay U nếu cần để tất cả cạnh khớp tâm. Bạn đã giải xong Rubik 3×3!"]],algorithms:[["Ua","R U’ R U R U R U’ R’ U’ R2"],["Ub","R2 U R U R’ U’ R’ U’ R’ U R’"]],tip:"Nếu không có cạnh nào khớp, có thể cần thực hiện một công thức rồi kiểm tra lại. Không cố xoay cạnh bằng tay."},
+{title:"Chuyển sang CFOP — Cross",group:"HỌC CFOP",desc:"Bạn đã biết giải từng tầng. CFOP giữ dấu cộng nhưng tối ưu cách làm: giải dấu cộng ngay ở mặt dưới, thường trong ít bước hơn.",diagram:"cfopcross",sections:[["Mục tiêu","Giải đủ 4 cạnh dấu cộng và khớp màu cạnh với tâm bên."],["Cách luyện","Tập lập kế hoạch cả 4 cạnh trước khi xoay. Bắt đầu bằng quan sát 15 giây, sau đó giảm dần số lần xoay."],["Mốc luyện tập","Ưu tiên dấu cộng đúng và ổn định trước tốc độ. Học cách giải dấu cộng ở đáy thay vì làm trên mặt rồi lật khối."]],tip:"CFOP là Cross → F2L → OLL → PLL. Cross của bạn vẫn là dấu cộng trắng, nhưng được giải hiệu quả hơn."},
+{title:"CFOP — F2L (ghép cặp góc-cạnh)",group:"HỌC CFOP",desc:"Thay vì giải hết góc trắng rồi mới giải cạnh tầng 2, F2L ghép một góc tầng 1 với cạnh tầng 2 thành một cặp rồi đưa vào khe.",diagram:"f2l",sections:[["Tìm một cặp","Chọn một góc có màu trắng và viên cạnh có hai màu tương ứng với khe đó."],["Ghép cặp ở tầng trên","Đưa góc và cạnh lên tầng trên, xoay U để ghép chúng thành một cặp đúng."],["Đưa cặp vào khe","Đặt cặp phía trên khe đúng và chèn vào. Có nhiều trường hợp F2L; học từng trường hợp sau khi hiểu nguyên tắc ghép cặp."]],tip:"Đừng học thuộc hàng chục công thức ngay. Trước tiên hãy hiểu cặp nào thuộc khe nào và quan sát cách hai mảnh gặp nhau."},
+{title:"CFOP — OLL và PLL",group:"HỌC CFOP",desc:"Hai bước cuối giải tầng trên: OLL làm mặt trên đồng màu; PLL sắp xếp các mảnh về đúng vị trí.",diagram:"ollpll",sections:[["2-Look OLL","Chia OLL thành hai phần: tạo dấu cộng vàng, sau đó hướng các góc vàng lên. Đây là bước chuyển tiếp dễ học hơn Full OLL."],["2-Look PLL","Chia PLL thành hai phần: hoán vị góc, sau đó hoán vị cạnh. Học vài công thức nền trước."],["Full CFOP","Khi đã quen 2-Look, mở rộng lên 57 trường hợp OLL và 21 trường hợp PLL. Không cần học tất cả trong một ngày."]],tip:"Lộ trình gợi ý: Layer by Layer → Cross tốt → intuitive F2L → 2-Look OLL → 2-Look PLL → Full OLL/PLL."}
 ];
-let current=0,done=new Set(JSON.parse(localStorage.getItem('cfop_done')||'[]'));
-function renderList(){let host=document.getElementById('lessonList');host.innerHTML='';lessons.forEach((l,i)=>{let b=document.createElement('button');b.className='lesson'+(i===current?' active':'');b.textContent=(done.has(i)?'✓ ':'')+l.title;b.onclick=()=>{current=i;render()};host.appendChild(b)})}
-function render(){document.getElementById('content').innerHTML=lessons[current].body;renderList();document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.copy).then(()=>b.textContent='Đã sao chép').catch(()=>b.textContent=b.dataset.copy)});updateProgress()}
-function mark(i){done.add(i);localStorage.setItem('cfop_done',JSON.stringify([...done]));render()}
-function updateProgress(){let n=done.size;document.getElementById('bar').style.width=(n/8*100)+'%';document.getElementById('progressText').textContent=n+'/8 bài đã đánh dấu hoàn thành'}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.mode==='notation')current=1;else if(b.dataset.mode==='practice')current=6;else current=0;render()});
-render();
-</script></body></html>
+function cubeSvg(type){
+ const colors={W:"#f4f5f6",Y:"#ffd84c",R:"#ef5964",G:"#4dce91",B:"#4d9ff0",O:"#ff9d4d",X:"#26374c"};
+ const face=(x,y,arr)=>arr.map((c,i)=>`<rect x="${x+(i%3)*31}" y="${y+Math.floor(i/3)*31}" width="28" height="28" rx="4" fill="${colors[c]||colors.X}" stroke="#091321" stroke-width="2"/>`).join("");
+ let top=Array(9).fill("X"),front=Array(9).fill("X"),right=Array(9).fill("X");
+ if(type==="cross"||type==="cfopcross"){front=["X","W","X","W","W","W","X","W","X"];top=["X","X","X","X","Y","X","X","X","X"];right=["X","X","X","X","X","X","X","X","X"]}
+ if(type==="corners"){front=["W","W","W","W","W","W","W","W","W"];right=["W","X","X","W","X","X","W","X","X"]}
+ if(type==="middle"){front=["W","W","W","G","G","G","W","W","W"];right=["X","X","X","R","R","R","X","X","X"]}
+ if(type==="yellowcross"){top=["X","Y","X","Y","Y","Y","X","Y","X"]}
+ if(type==="yellowface"){top=Array(9).fill("Y")}
+ if(type==="cornerperm"){top=Array(9).fill("Y");front=["W","W","W","G","G","G","W","W","W"]}
+ if(type==="edgeperm"){top=Array(9).fill("Y");front=["X","X","X","G","G","G","X","X","X"];right=["X","X","X","R","R","R","X","X","X"]}
+ if(type==="f2l"){front=["W","W","W","W","W","W","W","W","W"];right=["X","X","X","G","G","G","X","X","X"]}
+ if(type==="ollpll"){top=Array(9).fill("Y")}
+ let s=`<svg viewBox="0 0 340 250" role="img" aria-label="Minh họa khối Rubik 3D"><g stroke="#091321" stroke-width="3" stroke-linejoin="round"><path d="M65 62 L166 22 L267 62 L166 103 Z" fill="#26374c"/><path d="M65 62 L166 103 L166 218 L65 177 Z" fill="#26374c"/><path d="M166 103 L267 62 L267 177 L166 218 Z" fill="#26374c"/></g>`;
+ // simple projected face tiles
+ for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+  let col=top[r*3+c];let x=68+c*33+r*33,y=61-r*13+c*13;
+  s+=`<path d="M${x} ${y} l31 -12 l31 12 l-31 12 Z" fill="${colors[col]}" stroke="#091321" stroke-width="2"/>`;
+  col=front[r*3+c];x=66+c*33;y=65+r*37+c*0;
+  s+=`<rect x="${x}" y="${y}" width="30" height="34" rx="3" fill="${colors[col]}" stroke="#091321" stroke-width="2"/>`;
+  col=right[r*3+c];x=168+c*0+c*33;y=104+r*37+c*0;
+  if(c===0)s+=`<path d="M168 ${104+r*37} l31 -12 v34 l-31 12 Z" fill="${colors[col]}" stroke="#091321" stroke-width="2"/>`;
+ }
+ s+=`</svg>`;return s;
+}
+const nav=document.getElementById("nav"),lesson=document.getElementById("lesson");let current=0;
+function render(){
+ const l=lessons[current];document.getElementById("stage").textContent=l.group;document.getElementById("bar").style.width=((current+1)/lessons.length*100)+"%";
+ nav.innerHTML=lessons.map((x,i)=>`<button class="navbtn ${i===current?'active':''}" data-i="${i}"><span class="num">${i+1}</span><span class="label">${x.title}</span></button>`).join("");
+ nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{current=+b.dataset.i;render()});
+ let out=`<h2>${l.title}</h2><p class="lead">${l.desc}</p><div class="diagram">${cubeSvg(l.diagram)}</div>`;
+ l.sections.forEach((s,i)=>out+=`<h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p>`);
+ if(l.algorithms)l.algorithms.forEach(a=>out+=`<h3>${a[0]}</h3><div class="alg"><code>${a[1]}</code><button class="copy" data-copy="${a[1]}">Sao chép</button></div>`);
+ if(l.tip)out+=`<div class="tip"><b>Mẹo nhớ:</b> ${l.tip}</div>`;
+ out+=`<h3>Kiểm tra trước khi sang bài</h3><label class="check"><input type="checkbox"> Tôi hiểu mục tiêu của bước này.</label><label class="check"><input type="checkbox"> Tôi biết khi nào cần dùng công thức (nếu có).</label><label class="check"><input type="checkbox"> Tôi đã thử trên Rubik thật.</label>`;
+ lesson.innerHTML=out;
+ lesson.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Đã sao chép ✓"}catch(e){b.textContent="Không sao chép được"}});
+ document.getElementById("prev").disabled=current===0;document.getElementById("next").textContent=current===lessons.length-1?"Học lại từ đầu ↺":"Bài tiếp theo →";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("prev").onclick=()=>{if(current>0){current--;render()}};
+document.getElementById("next").onclick=()=>{current=current===lessons.length-1?0:current+1;render()};
+document.getElementById("heroCube").innerHTML=cubeSvg("cross");render();
+</script>
+</body></html>
