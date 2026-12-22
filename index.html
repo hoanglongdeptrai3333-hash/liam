@@ -1,97 +1,52 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10091d">
-<title>Neon Royale — Sảnh game mô phỏng</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10091d">
+<title>NEON ROYALE</title>
 <style>
-:root{--bg:#0c0715;--panel:#1b1030;--purple:#8b43d7;--gold:#ffd36a;--pink:#ff62c5;--muted:#b9a9cb;--red:#ff405b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#48216e 0,#160d27 42%,#090610 100%);color:#fff;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button{font:inherit;color:inherit;cursor:pointer;border:0}.app{max-width:1100px;margin:auto;padding:14px}
-.notice{border:1px solid #a879df;background:#24143a;color:#eadcff;border-radius:12px;padding:8px 12px;text-align:center;font-size:12px;letter-spacing:.04em}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:13px;border:1px solid #69469a;border-radius:18px;background:linear-gradient(110deg,#211333,#120c20);box-shadow:0 10px 35px #0008}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#ffdc82,#9b51e6);color:#251337;font-size:22px;box-shadow:0 0 22px #d18aff66}
-.balance{padding:9px 14px;border-radius:99px;background:#100b19;border:1px solid #775b9b;color:var(--gold);font-weight:800;white-space:nowrap}
-.hero{padding:22px;border-radius:22px;border:1px solid #8956bd;background:linear-gradient(120deg,#281342,#130d24 65%,#31164b);box-shadow:inset 0 0 35px #a34dff20;position:relative;overflow:hidden}
-.hero:after{content:"✦";position:absolute;right:7%;top:-35px;font-size:190px;color:#d5a4ff12}
-.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.18em}.hero h1{font-size:clamp(26px,5vw,44px);line-height:1.05;margin:9px 0}.hero p{color:#d8c8e8;max-width:560px;margin:8px 0 16px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{padding:11px 17px;border-radius:12px;font-weight:800;background:linear-gradient(135deg,#ffe08b,#e89d35);color:#28152b;box-shadow:0 5px 18px #ffbd4b33}.btn.secondary{background:#2b1b42;color:#fff;border:1px solid #76569a;box-shadow:none}.btn.danger{background:linear-gradient(135deg,#ff7787,#c51e49);color:white}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin:24px 2px 12px}.section-head h2{margin:0;font-size:20px}.section-head span{color:var(--muted);font-size:12px}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.game{min-height:174px;padding:15px;border-radius:18px;border:1px solid #68478e;background:linear-gradient(150deg,#291641,#130e20);position:relative;overflow:hidden;box-shadow:0 8px 22px #0005;transition:.2s}.game:hover{transform:translateY(-3px);border-color:#d6a1ff}.game .art{font-size:46px;filter:drop-shadow(0 5px 12px #c37aff66)}.game h3{margin:8px 0 2px}.game p{margin:0;color:#bcaaca;font-size:12px}.tag{position:absolute;right:10px;top:10px;font-size:10px;color:#27152d;background:var(--gold);padding:4px 7px;border-radius:99px;font-weight:900}
-.bottom{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin:18px 0}.tile{border:1px solid #62447f;background:#1a1028;border-radius:16px;padding:14px}.tile strong{display:block;color:var(--gold);margin-bottom:4px}.tile small{color:var(--muted)}
-.footer{text-align:center;color:#8f7ca2;font-size:11px;padding:16px}
-.overlay{position:fixed;inset:0;background:#05030bdc;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}.modal{width:min(460px,100%);background:linear-gradient(145deg,#2a1644,#100a1d);border:2px solid #a35ce0;border-radius:22px;padding:24px;text-align:center;box-shadow:0 0 55px #9d4dff55;position:relative}.modal h2{color:var(--gold);margin:6px 0 8px}.modal p{color:#e3d6ef}.modal .big{font-size:42px}.modal .actions{justify-content:center;margin-top:18px}
-.lock{border-color:#ff536c;background:linear-gradient(145deg,#3a101f,#120711)}.lock h2{color:#ff7184}.lock .btn{background:#a91e3c;color:#fff}
-.return-image{width:100%;border-radius:14px;display:block;margin:10px 0;max-height:260px;object-fit:cover}.caption{font-size:clamp(22px,5vw,30px);font-weight:900;color:#ff8ccf;text-shadow:0 2px 12px #ff4ba6}
-@media(max-width:720px){.games{grid-template-columns:repeat(2,1fr)}.game{min-height:155px}.bottom{grid-template-columns:1fr}.top{flex-wrap:wrap}.brand{font-size:13px}.hero{padding:19px}}
-@media(max-width:360px){.app{padding:9px}.games{gap:8px}.game{padding:11px}}
-</style>
-</head>
-<body>
-<div class="app">
-  <div class="notice">BẢN MÔ PHỎNG GIẢI TRÍ · CHỈ DÙNG  · KHÔNG NẠP/RÚT TIỀN THẬT</div>
-  <header class="top">
-    <div class="brand"><div class="logo">♛</div><div>NEON ROYALE<br><small style="color:#bba8cf;font-weight:500">SẢNH GIẢI TRÍ</small></div></div>
-    <div class="balance">✦ Số dư: <span id="balance">1.000</span> điểm</div>
-  </header>
-  <section class="hero">
-    <div class="eyebrow">WELCOME TO THE ROYALE</div>
-    <h1>Đêm nay, bạn chọn<br>trò chơi nào?</h1>
-    <p>Khám phá sảnh game phong cách neon tím — chơi thử bằng điểm ảo, không có giao dịch hay khoản vay thật.</p>
-    <div class="actions">
-      <button class="btn" id="playBtn">▶ Chơi thử ngay</button>
-      <button class="btn secondary" id="allInBtn">⚡ ALL IN điểm ảo</button>
-    </div>
-  </section>
-  <div class="section-head"><h2>✦ Trò chơi nổi bật</h2><span>4 trò chơi mô phỏng</span></div>
-  <section class="games">
-    <article class="game" data-game="Tài Xỉu"><span class="tag">HOT</span><div class="art">🎲</div><h3>Tài Xỉu</h3><p>Thử vận may với xúc xắc</p></article>
-    <article class="game" data-game="Bầu Cua"><span class="tag">NEW</span><div class="art">🦀</div><h3>Bầu Cua</h3><p>Linh vật vui nhộn</p></article>
-    <article class="game" data-game="Mini Poker"><div class="art">🂡</div><h3>Mini Poker</h3><p>Bàn bài chơi thử</p></article>
-    <article class="game" data-game="Vòng Quay"><div class="art">🎡</div><h3>Vòng Quay</h3><p>Vòng quay điểm thưởng</p></article>
-  </section>
-  <section class="bottom">
-    <div class="tile"><strong>🎁 Quà đăng nhập</strong><small>Nhận điểm ảo miễn phí mỗi lần mở bản mô phỏng.</small></div>
-    <div class="tile"><strong>💬 Live chat</strong><small>Khu vực chat minh họa — không gửi tin ra bên ngoài.</small></div>
-    <div class="tile"><strong>🛡️ An toàn</strong><small>Không yêu cầu thông tin ngân hàng, mật khẩu hay giấy tờ.</small></div>
-  </section>
-  <div class="footer">NEON ROYALE · DEMO FRONT-END · MỌI SỐ ĐIỂM ĐỀU LÀ GIẢ LẬP</div>
-</div>
-
-<div class="overlay" id="emptyModal"><div class="modal">
-  <div class="big">⚠️</div><h2>Hết điểm ảo rồi!</h2>
-  <p>Đây chỉ là bản chơi thử. Bạn có thể nhận lại điểm ảo miễn phí — không có khoản vay hay nghĩa vụ thanh toán.</p>
-  <div class="actions"><button class="btn" id="resetBtn">Nhận 1.000 điểm ảo</button><button class="btn secondary close">Đóng</button></div>
-</div></div>
-<div class="overlay" id="lockModal"><div class="modal lock">
-  <div class="big">🔒</div><h2>Phiên chơi thử đã kết thúc</h2>
-  <p>Đây là trạng thái minh họa trong demo, không khóa tài khoản hoặc thiết bị thật.</p>
-  <div class="actions"><button class="btn" id="returnBtn">Quay lại sảnh</button></div>
-</div></div>
-<div class="overlay" id="catModal"><div class="modal">
-  <div class="big">🐱</div>
-  <img class="return-image" id="catImage" alt="Ảnh mèo vui nhộn" hidden>
-  <div class="caption">Anh tha em lần này thôi nhé ❤️</div>
-  <p>Hẹn gặp lại ở sảnh game mô phỏng!</p>
-  <div class="actions"><button class="btn" id="catClose">Về sảnh</button></div>
-</div></div>
+:root{--bg:#0b0712;--panel:#1c102b;--panel2:#29163d;--gold:#ffd477;--purple:#a75be8;--pink:#ff78c9;--muted:#c4b4d3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#54277b 0,#170d26 43%,#09060e 100%);color:#fff;font:15px system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1050px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid #714b91;border-radius:18px;background:#170f23eF;position:sticky;top:8px;z-index:2;backdrop-filter:blur(12px)}
+.brand{font-weight:950;letter-spacing:.1em;display:flex;align-items:center;gap:10px}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ffe6a2,#a64fe6);color:#29123d;font-size:23px}.bal{color:var(--gold);font-weight:900;background:#0d0914;padding:10px 13px;border:1px solid #72528e;border-radius:30px;white-space:nowrap}
+.hero{margin-top:14px;padding:25px;border:1px solid #8757ae;border-radius:22px;background:linear-gradient(120deg,#32184c,#170d25 70%,#3b1c50);box-shadow:inset 0 0 45px #b15aff19}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:900}.hero h1{font-size:clamp(27px,5vw,43px);margin:8px 0}.hero p{color:#d6c5e4;margin:0 0 16px}.btn{border-radius:12px;padding:11px 16px;font-weight:850;background:linear-gradient(135deg,#ffe49a,#e9a63e);color:#281431;box-shadow:0 5px 18px #e8a84433}.btn.alt{background:#2b1a40;color:white;border:1px solid #765393;box-shadow:none}.btn.red{background:linear-gradient(135deg,#ff8495,#b91f4a);color:white}
+.head{display:flex;justify-content:space-between;align-items:end;margin:23px 2px 12px}.head h2{margin:0;font-size:20px}.head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.game{padding:16px;border:1px solid #69458a;border-radius:18px;background:linear-gradient(145deg,#2a1740,#130d1e);min-height:150px;text-align:left;color:white;transition:.18s}.game:hover{transform:translateY(-3px);border-color:#e0b3ff}.emoji{font-size:42px}.game b{display:block;margin-top:7px;font-size:17px}.game small{color:#c3b0d5}
+.play{display:none;margin-top:15px;padding:20px;border:1px solid #a46bd0;border-radius:20px;background:linear-gradient(145deg,#291640,#120c1d);text-align:center}.play.show{display:block}.play h2{margin:0 0 8px;color:var(--gold)}.result{font-size:38px;min-height:54px;margin:12px}.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:13px 0}.choice{background:#38214e;border:1px solid #79539c;color:white;padding:12px 15px;border-radius:12px;font-weight:800}.choice.selected{outline:2px solid var(--gold)}.stake{width:120px;padding:10px;border-radius:10px;background:#100a19;border:1px solid #76568d;color:white;text-align:center}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:12px}.note{font-size:12px;color:#c2b2d1;margin-top:12px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.tile{padding:14px;border:1px solid #5d4078;border-radius:15px;background:#1b1029}.tile b{color:var(--gold);display:block}.foot{text-align:center;color:#927fa5;font-size:11px;padding:22px}
+.overlay{display:none;position:fixed;inset:0;background:#05020bdc;z-index:5;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{max-width:440px;width:100%;padding:24px;border:2px solid #a45bda;border-radius:22px;background:linear-gradient(145deg,#2b1642,#100a1a);text-align:center;box-shadow:0 0 55px #9b4ce755}.modal h2{color:var(--gold)}.modal p{color:#ddcfe9}.modal .big{font-size:45px}.modal.lock{border-color:#ff647d}.modal.lock h2{color:#ff8b9e}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:1fr}.top{flex-wrap:wrap}.hero{padding:19px}}@media(max-width:350px){.wrap{padding:8px}.game{padding:11px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><div class="brand"><div class="logo">♛</div><div>NEON ROYALE<br><small style="color:#bba8cf;font-weight:500;letter-spacing:.03em">GAME LOUNGE</small></div></div><div class="bal">✦ <span id="balance">1.000</span> điểm</div></div>
+<section class="hero"><div class="eyebrow">WELCOME TO THE ROYALE</div><h1>Sảnh giải trí neon</h1><p>Chọn trò chơi yêu thích, đặt điểm ảo và thử vận may. Mọi kết quả đều chạy ngay trong trình duyệt.</p><button class="btn" onclick="dailyGift()">🎁 Nhận 100 điểm miễn phí</button></section>
+<div class="head"><h2>✦ Chọn trò chơi</h2><small>4 trò chơi có thể chơi</small></div>
+<section class="grid">
+<button class="game" onclick="openGame('tx')"><div class="emoji">🎲</div><b>Tài Xỉu</b><small>Đoán tổng ba xúc xắc</small></button>
+<button class="game" onclick="openGame('bc')"><div class="emoji">🦀</div><b>Bầu Cua</b><small>Chọn linh vật may mắn</small></button>
+<button class="game" onclick="openGame('poker')"><div class="emoji">🂡</div><b>Mini Poker</b><small>Rút bài và so điểm</small></button>
+<button class="game" onclick="openGame('wheel')"><div class="emoji">🎡</div><b>Vòng Quay</b><small>Quay nhận điểm thưởng</small></button>
+</section>
+<section class="play" id="play">
+<h2 id="gameTitle">Trò chơi</h2><div id="gameDesc" class="note"></div>
+<div id="gameControls"></div><div class="result" id="result">✨</div>
+<div class="actions"><label>Điểm cược <input class="stake" id="stake" type="number" min="1" value="50"></label><button class="btn" id="go">CHƠI NGAY</button><button class="btn alt" onclick="closeGame()">Đóng</button></div>
+<div class="note">Chỉ dùng điểm ảo trong trình duyệt. Không có nạp/rút tiền hoặc giá trị quy đổi.</div>
+</section>
+<section class="tiles"><div class="tile"><b>💎 Điểm ảo</b><small>Được lưu trên thiết bị bằng trình duyệt.</small></div><div class="tile"><b>🔒 Màn hình trêu vui</b><small>Khóa giả trong giao diện, có thể quay lại ngay.</small></div><div class="tile"><b>📱 Tối ưu di động</b><small>Chơi trên Chrome Android và máy tính.</small></div></section>
+<div class="foot">NEON ROYALE · HTML SINGLE-FILE · ĐIỂM ẢO KHÔNG QUY ĐỔI</div>
+</main>
+<div class="overlay" id="empty"><div class="modal"><div class="big">💸</div><h2>Hết điểm mất rồi!</h2><p>Nhận điểm ảo miễn phí để tiếp tục chơi nhé.</p><button class="btn" onclick="addPoints(500);hide('empty')">Nhận 500 điểm</button></div></div>
+<div class="overlay" id="lock"><div class="modal lock"><div class="big">🔒</div><h2>Ôi, tài khoản bị khóa rồi!</h2><p>Đùa chút thôi… Anh tha em nhé ❤️</p><button class="btn" onclick="hide('lock');show('forgive')">Quay lại</button></div></div>
+<div class="overlay" id="forgive"><div class="modal"><div class="big">🐱</div><div style="font-size:25px;font-weight:950;color:#ff8dce">Anh tha em nhé ❤️</div><p>Được rồi, quay lại sảnh chơi tiếp nào!</p><button class="btn" onclick="hide('forgive')">Về sảnh game</button></div></div>
 <script>
-let points=1000;
-const $=id=>document.getElementById(id);
-const show=id=>$(id).classList.add('show');
-const hide=id=>$(id).classList.remove('show');
-function update(){ $('balance').textContent=points.toLocaleString('vi-VN'); }
-function spend(amount){ if(points<amount){show('emptyModal');return false;} points-=amount;update();return true; }
-$('playBtn').onclick=()=>{if(spend(50)) alert('Bạn vừa vào lượt chơi thử bằng 50 điểm ảo.');};
-$('allInBtn').onclick=()=>{if(points<=0){show('emptyModal');return;}const used=points;points=0;update();show('emptyModal');};
-document.querySelectorAll('.game').forEach(card=>card.onclick=()=>{if(spend(50)) alert('Đang mở '+card.dataset.game+' — chế độ minh họa.');});
-$('resetBtn').onclick=()=>{points=1000;update();hide('emptyModal');};
-document.querySelectorAll('.close').forEach(b=>b.onclick=()=>hide('emptyModal'));
-$('returnBtn').onclick=()=>{hide('lockModal');show('catModal');};
-$('catClose').onclick=()=>hide('catModal');
-const img=$('catImage');
-if(location.protocol!=='file:'){img.src='assets/meo-tha-em.png';img.hidden=false;}
-</script>
-</body>
-</html>
+let points=Number(localStorage.getItem('nr_points')||1000),game='',pick='Tài',animal='Cua';
+const animals=['Nai','Bầu','Gà','Cá','Cua','Tôm'];
+function save(){localStorage.setItem('nr_points',points);document.getElementById('balance').textContent=points.toLocaleString('vi-VN')}
+function show(id){document.getElementById(id).classList.add('show')}function hide(id){document.getElementById(id).classList.remove('show')}
+function addPoints(n){points+=n;save()}
+function dailyGift(){addPoints(100);alert('Đã cộng 100 điểm ảo!')}
+function openGame(g){game=g;let names={tx:'🎲 Tài Xỉu',bc:'🦀 Bầu Cua',poker:'🂡 Mini Poker',wheel:'🎡 Vòng Quay'},desc={tx:'Chọn Tài (11–18) hoặc Xỉu (3–10).',bc:'Chọn một linh vật, quay ba mặt xúc xắc.',poker:'Rút năm lá bài; điểm cao hơn nhận thưởng.',wheel:'Quay vòng nhận hệ số điểm ngẫu nhiên.'};document.getElementById('gameTitle').textContent=names[g];document.getElementById('gameDesc').textContent=desc[g];let c=document.getElementById('gameControls');c.innerHTML='';if(g==='tx')c.innerHTML='<div class="choices"><button class="choice selected" onclick="choose(this,\\'Tài\\')">TÀI</button><button class="choice" onclick="choose(this,\\'Xỉu\\')">XỈU</button></div>';if(g==='bc')c.innerHTML='<div class="choices">'+animals.map(a=>`<button class="choice ${a==='Cua'?'selected':''}" onclick="choose(this,'${a}')">${a}</button>`).join('')+'</div>';if(g==='poker')c.innerHTML='<div class="note">Bộ bài được rút ngẫu nhiên mỗi lượt.</div>';if(g==='wheel')c.innerHTML='<div class="note">Các mức thưởng: 0× · 0.5× · 1× · 2× · 3×</div>';document.getElementById('result').textContent='✨ Sẵn sàng chưa?';document.getElementById('play').classList.add('show');document.getElementById('play').scrollIntoView({behavior:'smooth'})}
+function choose(el,v){document.querySelectorAll('#gameControls .choice').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');pick=v}
+function closeGame(){document.getElementById('play').classList.remove('show')}
+function play(){let bet=Math.floor(Number(document.getElementById('stake').value));if(!Number.isFinite(bet)||bet<1){alert('Nhập số điểm cược hợp lệ.');return}if(bet>points){show('empty');return}points-=bet;let msg='',win=0;if(game==='tx'){let d=[1,2,3].map(()=>1+Math.floor(Math.random()*6)),sum=d.reduce((a,b)=>a+b,0),side=sum>=11?'Tài':'Xỉu';if(pick===side)win=bet*2;msg=`🎲 ${d.join(' · ')} = ${sum} — ${side}`;}else if(game==='bc'){let d=[0,1,2].map(()=>animals[Math.floor(Math.random()*6)]),count=d.filter(x=>x===pick).length;win=count?bet*(1+count):0;msg=`${d.join(' · ')} — ${count?'Trúng '+count+' linh vật':'Chưa trúng'}`;}else if(game==='poker'){let deck=['A','K','Q','J','10','9','8','7','6','5','4','3','2'],p=Array.from({length:5},()=>deck[Math.floor(Math.random()*13)]),score=p.reduce((s,x)=>s+({'A':14,'K':13,'Q':12,'J':11}[x]||Number(x)),0);win=score>=48?bet*2:score>=40?bet:0;msg=`🂠 ${p.join('  ')} — ${score} điểm`;}else{let mult=[0,0.5,1,2,3][Math.floor(Math.random()*5)];win=Math.floor(bet*mult);msg=`🎡 Hệ số ${mult}×`;}points+=win;save();document.getElementById('result').textContent=msg+(win?` · +${win} điểm`:' · Không trúng');if(points===0)setTimeout(()=>show('lock'),450)}
+document.getElementById('go').onclick=play;save();
+</script></body></html>
